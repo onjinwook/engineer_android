@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_scan">Scan</string>
+	<string name="title_connecting">Connecting...</string>
+	<string name="cant_connect_to_the_device">"Can't connect to the device."</string>
+	<string name="none_found">No device.</string>
+	<string name="none_paired">No paired device.</string>
+	<string name="connect_first">Click on the Bluetooth icon in the upper right corner and connect to your device first.</string>
+	<string name="input_last_2_digit_of_bluetooth_to_search">Please enter the last 2 digits (number/letter) of the Bluetooth to search for.</string>
+    <string name="search_complete">Search Complete</string>
+    <string name="not_supported_bt_410">Not supported BT-410</string>
+</resources>

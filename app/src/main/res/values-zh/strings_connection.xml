@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_scan">搜索</string>
+    <string name="title_connecting">连接中...</string>
+    <string name="cant_connect_to_the_device">"无法连接设备."</string>
+    <string name="none_found">没有设备.</string>
+    <string name="none_paired">没有匹配的设备</string>
+    <string name="connect_first">单击右上角的蓝牙图标，然后首先连接到您的设备。</string>
+    <string name="input_last_2_digit_of_bluetooth_to_search">请输入要搜索的蓝牙后两位数字</string>
+    <string name="search_complete">搜索结束</string>
+    <string name="not_supported_bt_410">BT-410 不支持</string>
+</resources>

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="musical_instrument">
+        <item>原声大钢琴</item>
+        <item>亮音钢琴</item>
+        <item>电子大钢琴</item>
+        <item>酒吧钢琴</item>
+        <item>电钢琴1</item>
+        <item>电钢琴2</item>
+        <item>拨弦古钢琴</item>
+        <item>电子击弦古钢琴</item>
+        <item>钢片琴</item>
+        <item>钟琴</item>
+        <item>八音盒</item>
+        <item>颤音琴</item>
+        <item>马林巴</item>
+        <item>木琴</item>
+        <item>管钟</item>
+        <item>扬琴</item>
+        <item>哈蒙德风琴</item>
+        <item>击音管风琴</item>
+        <item>摇滚风琴</item>
+        <item>教堂管风琴</item>
+        <item>簧片风琴</item>
+        <item>手风琴</item>
+        <item>口琴</item>
+        <item>探戈手风琴</item>
+        <item>尼龙弦吉它</item>
+        <item>钢弦吉它</item>
+        <item>爵士吉它</item>
+        <item>纯音吉它</item>
+        <item>闷音吉它</item>
+        <item>激励音吉它</item>
+        <item>失真吉它</item>
+        <item>吉它泛音</item>
+        <item>原声贝司</item>
+        <item>指弹电贝司</item>
+        <item>拨片电贝司</item>
+        <item>无品贝司</item>
+        <item>打弦贝司1</item>
+        <item>打弦贝司2</item>
+        <item>合成贝司1</item>
+        <item>合成贝司2 </item>
+        <item>小提琴</item>
+        <item>中提琴</item>
+        <item>大提琴</item>
+        <item>低音提琴</item>
+        <item>弦乐震音</item>
+        <item>弦乐拨音</item>
+        <item>坚琴</item>
+        <item>定音鼓</item>
+        <item>弦乐组1</item>
+        <item>弦乐组2</item>
+        <item>合成弦乐组1</item>
+        <item>合成弦乐组2</item>
+        <item>唱诗班啊声</item>
+        <item>哦声合唱</item>
+        <item>合成人声</item>
+        <item>管弦乐齐奏</item>
+        <item>小号</item>
+        <item>长号</item>
+        <item>大号</item>
+        <item>小号加弱音器</item>
+        <item>法国号</item>
+        <item>铜管组</item>
+        <item>合成铜管1</item>
+        <item>合成铜管2</item>
+        <item>高音萨克斯</item>
+        <item>中音萨克斯</item>
+        <item>次中音萨克斯</item>
+        <item>低音萨克斯</item>
+        <item>双簧管</item>
+        <item>英国管</item>
+        <item>大管</item>
+        <item>单簧管</item>
+        <item>短笛</item>
+        <item>长笛</item>
+        <item>竖笛</item>
+        <item>牧笛</item>
+        <item>瓶笛</item>
+        <item>尺巴</item>
+        <item>口哨</item>
+        <item>陶笛</item>
+        <item>领奏1（方波）</item>
+        <item>领奏2（锯齿波）</item>
+        <item>领奏3</item>
+        <item>领奏4</item>
+        <item>领奏5</item>
+        <item>领奏6（人声）</item>
+        <item>领奏7（五度）</item>
+        <item>领奏8（贝司与领奏）</item>
+        <item>背景1（新时代）</item>
+        <item>背景2（温暖的）</item>
+        <item>背景3（复合合成）</item>
+        <item>背景4（唱诗班）</item>
+        <item>背景5（弓弦音色）</item>
+        <item>背景6（金属般）</item>
+        <item>背景7（问候）</item>
+        <item>背景8（宽阔的）</item>
+        <item>效果1（下雨）</item>
+        <item>效果2（音轨）</item>
+        <item>效果3（晶体）</item>
+        <item>效果4（气氛）</item>
+        <item>效果5（明亮）</item>
+        <item>效果6</item>
+        <item>效果7（回声）</item>
+        <item>效果8</item>
+        <item>西塔尔</item>
+        <item>班卓</item>
+        <item>三味线</item>
+        <item>日本筝</item>
+        <item>卡林巴</item>
+        <item>风笛</item>
+        <item>小提琴</item>
+        <item>山奈</item>
+        <item>铃铛</item>
+        <item>阿果果</item>
+        <item>钢鼓</item>
+        <item>帮子</item>
+        <item>太叩鼓</item>
+        <item>旋律性嗵嗵鼓</item>
+        <item>合成鼓</item>
+        <item>反钹</item>
+        <item>吉它滑品噪音</item>
+        <item>呼吸声</item>
+        <item>海浪声</item>
+        <item>鸟叫</item>
+        <item>电话铃声</item>
+        <item>直升飞机声</item>
+        <item>掌声</item>
+        <item>枪声</item>
+    </string-array>
+    
+    <!-- strings.xml 에 있는 기능 명과 같아야 함 -->
+    <!-- 그룹명/기능명/아이템 추가 가능 여부 -->
+    <string-array name="functions">
+        <item>ROBOTIS/R+ m.Task/false</item>
+        <item>ROBOTIS/R+ m.Motion/false</item>
+        <item>ROBOTIS/动作偏移/false</item>
+
+        <item>视觉/识别脸部/false</item>
+        <item>视觉/识别颜色/false</item>
+        <item>视觉/识别动态/false</item>
+        <item>视觉/识别线条/false</item>
+        <item>视觉/객체 분류/false</item>
+
+        <item>显示/背景/true</item>
+        <item>显示/图片/true</item>
+        <item>显示/图形/false</item>
+        <item>显示/文字/true</item>
+        <item>显示/数字/false</item>
+        
+        <item>多媒体/输出语音/true</item>
+        <item>多媒体/输入语音/true</item>
+        <item>多媒体/乐器/false</item>
+        <item>多媒体/音量/false</item>
+        <item>多媒体/音频播放/true</item>
+        <item>多媒体/视频播放/true</item>
+        <item>多媒体/拍摄视频/false</item>
+        <item>多媒体/拍照/false</item>
+        
+        <item>传感器/摇晃/false</item>
+        <item>传感器/倾斜/false</item>
+        <item>传感器/亮度/false</item>
+        <item>传感器/磁场/false</item>
+        <item>传感器/方向/false</item>
+        <item>传感器/噪音测量/false</item>
+        <item>传感器/触碰/false</item>
+        <item>传感器/手势/true</item>
+        
+        <item>其他/接收短信/true</item>
+        <item>其他/通知栏活动/true</item>
+        <item>其他/计时器/false</item>
+        <item>其他/当前时间/false</item>
+        <item>其他/震动/false</item>
+        <item>其他/闪光/false</item>
+        <item>其他/运行应用/true</item>
+        <item>其他/发送邮件/false</item>
+        <item>其他/User data/true</item>
+    </string-array>
+</resources>

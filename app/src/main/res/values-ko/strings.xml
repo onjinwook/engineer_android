@@ -1,0 +1,588 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">R+ ENGINEER</string>
+    <string name="label_smart">R+ ENGINEER</string>
+
+    <string name="use_bluetooth">블루투스 사용</string>
+    
+    <string name="new_task">새로운 태스크 작성</string>
+    <string name="input_new_task_name">새로운 태스크명을 입력하세요.</string>
+    <string name="error_new_task_name">사용할 수 없는 태스크명 입니다.</string>
+    <string name="task_cant_be_deleted">선택한 태스크를 지울 수 없습니다.</string>
+    <string name="task_deleted">태스크가 삭제 되었습니다.</string>
+    <string name="delete_with_long_click">누르고 있으면 삭제할 수 있습니다.</string>
+    
+    <string name="new_motion">새로운 모션 작성</string>
+    <string name="input_new_motion_name">새로운 모션명을 입력하세요.</string>
+    <string name="error_new_motion_name">사용할 수 없는 모션명 입니다.</string>
+    <string name="file_exist">파일이 이미 있습니다. 다른 이름을 입력하세요.</string>
+    <string name="motion_cant_be_deleted">선택한 모션을 지울 수 없습니다.</string>
+    <string name="motion_deleted">모션이 삭제 되었습니다.</string>
+    
+    <string name="label_smart_project_custom">사용자 프로젝트</string>
+    <string name="label_smart_project_example">예제 프로젝트</string>
+    
+    <string name="label_confirm">확인</string>
+    <string name="label_cancel">취소</string>
+    <string name="label_delete">삭제</string>
+    <string name="label_ready">준비</string>
+    <string name="label_insert">등록</string>
+    <string name="label_init">초기화</string>
+    <string name="label_close">닫기</string>
+    <string name="label_edit">Edit</string>
+    
+    <string name="system">시스템</string>
+    <string name="project_manage">프로젝트 관리</string>
+    <string name="project_new">프로젝트 추가</string>
+    <string name="name_project">프로젝트 이름을 입력해주세요.</string>
+    <string name="project_change">프로젝트 변경</string>
+    <string name="project_copy">프로젝트 복사</string>
+    <string name="project_rename">프로젝트 이름 변경</string>
+    <string name="project_delete">프로젝트 삭제</string>
+    <string name="project_example">프로젝트 예제</string>
+    <string name="project_share">프로젝트 공유</string>
+    <string name="run_on_prev_device">바로 시작</string>
+    <string name="m_task">R+ m.Task</string>
+    <string name="m_task2">R+ m.Task2</string>
+    <string name="m_motion">R+ m.Motion</string>
+    <string name="motion_offset">모션 오프셋</string>
+    <string name="modifiable_items">수정가능 아이템</string>
+    <string name="all_items">모든 아이템</string>
+    
+    <string name="select_device">장치 선택</string>
+    <string name="retry">재시도</string>
+    
+    <string name="setting">환경 설정</string>
+    <string name="setting_category_default">기본 설정</string>
+    <!-- <string name="setting_media_file">setting_media_file</string>
+    <string name="setting_media_file_summary">미디어 파일을 갤러리에서 감추거나 표시합니다.</string>
+    <string name="setting_media_file_show">미디어 파일 표시</string>
+    <string name="setting_media_file_hide">미디어 파일 감추기</string>
+    <string name="setting_media_file_show_detail">감춰진 이미지를 다시 등록하기 위해서는 수분에서 수십분의 시간이 걸릴 수 있습니다.</string>
+    <string name="setting_media_file_hide_detail">미디어 파일이 갤러리에 표시되지 않도록 합니다.\n감춰진 미디어 파일들의 섬네일은 표시되지 않으며 배경 이미지, 전경이미지 등을 추가시 목록에 표시되지 않습니다.\n감춰진 이미지를 다시 등록하기 위해서는 수 분에서 수 십분이 걸릴 수 있습니다.\n\n일부 기기에서는 동작하지 않을 수 있습니다.</string>
+    <string name="media_scanner_is_running">미디어 스캐너가 동작중입니다. 잠시후, 다시 실행해주세요. 완료까지 수 분에서 수 십분이 걸릴 수 있습니다.</string> -->
+    <string name="setting_version">버전 정보</string>
+    <string name="setting_developer_mode">테스트를 위한 기능입니다. App 재시작시 활성화된 기능은 다시 초기화 됩니다.</string>
+
+    <string name="setting_bluetooth">연결할 장치 선택</string>
+    <string name="setting_bluetooth_summary">연결할 블루투스 장치를 선택합니다.</string>
+    <string name="setting_accessibility_service">접근성 설정</string>
+    <string name="setting_accessibility_service_summary">접근성 서비스의 설정을 변경합니다.</string>
+    <string name="setting_gesture_distance">제스처 오차 범위 설정</string>
+    <string name="setting_gesture_distance_summary">제스처의 허용 오차 범위를 설정합니다.</string>
+    <string name="setting_gesture_distance_description">허용 오차 범위를 낮게 설정할수록 정확한 동작을 해야만 인식됩니다. 높게 설정할수록 인식률이 높아지지만 유사한 다른 동작을 인식할 가능성이 높아 집니다. (기본 값은 15 입니다.)</string>
+    <string name="setting_init_example">예제 초기화</string>
+    <string name="setting_init_example_summary">"%1$s 의 선택한 예제를 초기화 합니다. 수정 또는 추가한 내용(태스크, 이미지 등)은 모두 삭제 됩니다."</string>
+    <string name="setting_init_example_summary2">"선택한 예제를 초기화 합니다. 수정 또는 추가한 내용(태스크, 이미지 등)은 모두 삭제 됩니다."</string>
+    <string name="setting_image_display_in_gallery">갤러리에 예제 이미지 표시</string>
+    <string name="setting_image_display_in_gallery_summary">일부 스마트 기기는 적용되지 않을 수도 있습니다.</string>
+    <string name="setting_image_display_in_gallery_none">클릭하여 상태를 설정해주세요.</string>
+    <string name="setting_media_scan">미디어 스캔</string>
+    <string name="setting_media_scan_summary">폴더 및 파일이 PC 에서 표시되지 않는 경우, 스캔 후 다시 연결하면 보일 수도 있습니다. </string>
+    <string name="setting_image_display_in_gallery_on">표시함.</string>
+    <string name="setting_image_display_in_gallery_off">표시하지 않음.</string>
+    <string name="setting_update_check">업데이트 환경 설정</string>
+    <string name="setting_update_check_summary">선택된 인터넷 환경에서 업데이트 확인 및 다운로드를 실행합니다. 모바일 데이터 사용시 데이터 요금이 부과될 수 있습니다.</string>
+    <string name="setting_update_check_wifi">와이파이</string>
+    <string name="setting_update_check_mobile_data">와이파이 + 모바일 데이터</string>
+    <string name="setting_init_version_info">업데이트 정보 초기화</string>
+    <string name="setting_init_version_info_summary">"%1$s 의 업데이트 정보를 초기화하여 예제를 새로 다운로드 받을 수 있도록 합니다."</string>
+
+    <string name="setting_reference">자료실</string>
+    <string name="setting_reference_3d_print">3D프린팅 자료실</string>
+    <string name="setting_reference_hw_upgrade">하드웨어 업그레이드 안내</string>
+    <string name="setting_max_lab">ENGINEER 실험실</string>
+    <string name="setting_lab">실험실</string>
+    <string name="setting_max_lab_ar">[체험] AR격투게임앱 체험</string>
+    <string name="setting_max_lab_controller">[체험] 조종기 체험</string>
+
+    <string name="comming_soon">준비중 입니다.</string>
+    <string name="category_spoon_desc">예제를 선택해주세요.</string>
+    <string name="category_custom_desc">사용자가 만든 프로젝트가 표시됩니다.</string>
+    
+    <string name="vision">비전</string>
+    <string name="face_detect">얼굴 감지</string>
+    <string name="color_detect">색상 감지</string>
+    <string name="movement_detect">움직임 감지</string>
+    <string name="line_detect">라인 감지</string>
+    <string name="object_classifier">객체 분류</string>
+    <string name="object_detect">객체 감지</string>
+    
+    <string name="display">표시</string>
+    <string name="background_image">배경</string>
+    <string name="foreground_image">그림</string>
+    <string name="text">문자</string>
+    <string name="phone_number">전화번호</string>
+    <string name="number">숫자</string>
+    <string name="shape">도형</string>
+    <string name="shape_circle">원</string>
+    <string name="shape_rectangle">사각형</string>
+    <string name="shape_triangle">삼각형</string>
+    
+    <string name="multimedia">멀티미디어</string>
+    <string name="play_video">동영상 재생</string>
+    <string name="play_audio">오디오 재생</string>
+    <string name="camera_record">동영상 녹화</string>
+    <string name="camera_capture">사진 촬영</string>
+	<string name="tts">음성 출력</string>
+    <string name="stt">음성 입력</string>    
+    <string name="crop_image">이미지 크롭</string>
+    <string name="musical_instrument">악기</string>
+    <string name="octave_scale">옥타브 &#38; 음계</string>
+    
+    <string name="sensor">센서</string>
+    <string name="sensor_speed">속도</string>
+    <string name="sensor_shake">흔들림</string>
+    <string name="sensor_light">조도</string>
+    <string name="sensor_magnetic_field">자기장</string>
+    <string name="sensor_slope">기울기</string>
+    <string name="sensor_orientation">방향</string>
+    <string name="sensor_decibel">소음측정</string>
+    <string name="touch">터치</string>
+    <string name="gesture">제스처</string>
+    
+    <string name="general">일반</string>
+    <string name="volume">볼륨</string>
+    <string name="vibration">진동</string>
+    <string name="flash">플래시</string>
+    <string name="installed_app">앱 실행</string>
+    <string name="timer">타이머</string>
+    <string name="time">현재시간</string>
+    <string name="statusbar">알림바 이벤트</string>
+    <string name="sms">SMS 수신</string>
+    <string name="gmail">메일 발송</string>
+    <string name="user_data">사용자 데이터</string>
+    
+    <string name="no_display_again">다시 표시하지 않음</string>
+
+    <string name="exit_smart_activity_title">종료 확인</string>
+    <string name="exit_smart_activity_description">프로젝트 선택화면으로 이동합니다.</string>
+    <string name="do_you_want_save_it">저장하시겠습니까?</string>
+    <string name="msg_save">저장</string>
+    <string name="msg_exit">종료</string>
+    
+    <string name="auto_display_fg_on_face_detection">전경이미지 자동 표시 (예제 이미지 이용)</string>
+    <string name="statusbar_description">상태바에 표시되는 메시지와 일치하는 경우 해당 아이템의 색상이 다른 색으로 표시됩니다.</string>
+    <string name="sms_description">SMS 내용 또는 발신 번호가 일치하는 경우 해당 아이템의 색상이 다른 색으로 표시됩니다.</string>
+    <!--<string name="stt_description">우측 상단의 마이크 아이콘을 클릭하면 음성 인식후, 해당 아이템의 색상이 다른 색으로 표시됩니다.</string>-->
+    <string name="stt_description">음성 인식후, 해당 아이템의 색상이 다른 색으로 표시됩니다.</string>
+    <string name="volume_description">볼륨 값 : %1$d</string>
+    <string name="vibration_description">진동 시간 : %1$d / 100 초</string>
+    <string name="shake_description">테스트용 값 설정: %1$d</string>
+    <string name="number_description">문자대신 0 에서 255 사이의 값을 입력합니다.</string>
+    <string name="timer_description">타이머 값 : %1$d 초 (%2$d 시간 %3$d 분 %4$d 초)</string>
+    <string name="musical_instrument_description">기본값 (3옥타브) 미만의 경우, 설정된 옥타브에 따라 재생되지 않는 악기도 있습니다. 옥타브와 음계를 확인해주세요.</string>
+    <string name="octave_description">옥타브 값 : %1$d</string>
+    <string name="zoom_description">줌 값 : %1$d</string>
+    <string name="min_oc_value_description">"최소 객체 분류 값 : %1$f\n(예제별로 설정 저장)"</string>
+    <string name="size_description">크기 값 : %1$d</string>
+    <string name="camera_record_description">촬영된 영상은 해당 프로젝트의 Recorded 폴더에 저장됩니다.</string>
+    <string name="camera_capture_description">촬영된 영상은 해당 프로젝트의 Captured 폴더에 저장됩니다.</string>
+    <string name="accessibility_service_description">상태 표시바에 표시되는 메시지 (메신저 서비스 등) 를 이용하여 로봇을 제어할 수 있도록 합니다.</string>
+    <string name="gesture_description">동작이 인식되면 가장 유사한 제스처가 오차값과 함께 표시됩니다.</string>
+    <string name="gesture_description_result">%1$s.%2$s (오차 : %3$s)</string>
+    <string name="gesture_description_add">제스처 이름과 설명을 입력한 후, 하단의 \'준비\' 버튼을 클립합니다. 준비 상태에서 일정 속도 이상의 동작이 인식되면 \'삐\' 소리와 함께 \'등록\' 버튼이 활성화 됩니다.</string>
+    <string name="back_button_message">\'뒤로\'버튼을 한 번 더 누르면 \n종료됩니다.</string>
+    
+    <string name="label_calibration">평평한 곳에 놓은후 아래 이미지를 클릭하여 값을 보정/취소 할 수 있습니다.</string>
+    <string name="label_fix_orientation">화면 고정</string>
+    <string name="label_speed_value">속도 (cm/s)</string>
+    <string name="label_shake_cur_value">현재 감지 값</string>
+    <string name="label_light">현재 조도 (lux)</string>
+    <string name="label_magnetic_field">현재 자기장 (uT)</string>
+    <string name="label_orientation">방향 (&#xb0;)</string>
+    <string name="label_orientation_desc">N : 0&#xb0; E : 90&#xb0; S : 180&#xb0; W : 270&#xb0;\n(기기 및 주위환경에 따라 값이 다르게 표시될 수 있으며 기기의 위쪽이 가리키는 방향을 기준으로 값이 표시됩니다.)</string>
+    <string name="label_decibel">측정 값 (dB)</string>
+    <string name="label_decibel_desc">기기에 따라 값이 다르게 표시될 수 있습니다.</string>
+    <string name="label_current_value">현재값 : %1$s</string>
+    <string name="label_show_function_can_add_only">아이템 수정 가능한 기능만 표시</string>
+    <string name="label_project_description">프로젝트를 클릭하면 제어기와 연결합니다.\n프로젝트를 누르고 있으면 아이템을 편집할 수 있습니다.</string>
+    <string name="label_edit_item_description">좌측의 숫자를 클릭하면 아이템을 수정할 수 있습니다.</string>
+    
+    <string name="label_shake_min_value">최소 감지 값</string>
+    <string name="label_left_value">기울기 (좌&#xb0;)</string>
+    <string name="label_right_value">기울기 (우&#xb0;)</string>
+    <string name="label_up_value">기울기 (상&#xb0;)</string>
+    <string name="label_down_value">기울기 (하&#xb0;)</string>
+    <string name="label_input_order">지금 말하세요.</string>
+    <string name="label_recognizing">인식중...</string>
+    
+    <string name="color_unknow">미감지</string>
+    <string name="color_black">검정색</string>
+    <string name="color_red">빨간색</string>
+    <string name="color_green">녹색</string>
+    <string name="color_blue">파란색</string>
+    
+    <string name="not_mached">일치하는 결과 값이 없습니다.</string>
+    <string name="set">설정되었습니다.</string>
+    <string name="canceled">취소되었습니다.</string>
+    <string name="train_list_description">아래의 내용을 등록하여 인식률을 높입니다. 등록된 내용은 아이템 삭제시에만 같이 삭제 됩니다.</string>
+    <string name="no_train_list_description">이미 등록된 내용 또는 인식된 내용이 없습니다.</string>
+    
+    <string name="add_item">추가</string>
+    <string name="change_item_no">번호수정</string>
+    <string name="replace_item">재등록</string>
+    <string name="delete_item">삭제</string>
+    <string name="train_item">훈련</string>
+    
+    <string name="preview">미리보기</string>
+    <string name="pic_audio_file">오디오 파일 선택</string>
+    <string name="camera">카메라</string>
+    <string name="video_camera">카메라</string>
+    <string name="gallery">갤러리</string>
+    <string name="internal">내장</string>
+    <string name="external">외장</string>
+    <string name="add_item_from_camera">카메라로 촬영</string>
+    <string name="add_item_from_gallery">갤러리에서 선택</string>
+    <string name="add_item_from_camera_1">카메라로 촬영</string>
+    <string name="add_item_from_gallery_1">갤러리에서 선택</string>
+    <string name="add_item_from_file_1">파일에서 선택</string>
+    <string name="add_item_from_internal">내장 오디오 선택</string>
+    <string name="add_item_from_external">외부 오디오 선택</string>
+    <string name="add_item_from_record">녹음</string>
+    <string name="add_item_phone">전화번호 추가</string>
+    <string name="add_item_text">문장 추가</string>
+    <string name="gesture_item_text">제스처 이름</string>
+    <string name="gesture_item_description">제스처 설명</string>
+    
+    <string name="send_gmail_lesssecureapps">Gmail 보안 설정</string>
+    <string name="send_gmail_setting">Gmail 계정 설정</string>
+    <string name="send_gmail_address">이메일 주소 (@gmail.com 생략)</string>
+    <string name="send_gmail_password">비밀번호</string>
+    <string name="send_gmail_test">메일 발송 테스트</string>
+    <string name="send_gmail_error">메일을 발송하지 못했습니다.\nGmail 계정정보 또는 인터넷 연결을 확인해 주세요.</string>
+    <string name="send_gmail_ok">메일을 발송했습니다.</string>
+    <string name="send_gmail_ing">메일을 발송중 입니다.</string>
+    <string name="send_gmail_title">ROBOTIS App 메일</string>
+    <string name="send_gmail_body">ROBOTIS App 을 통해 발송된 메일입니다.</string>
+    <string name="send_gmail_desc">설정한 계정은 모든 프로젝트에 적용됩니다.\n현재 기기에서만 사용되며 다른 기기로 복사되지 않습니다.\n\nTo 를 설정하지 않으면 From 에서 설정한 주소로 발송되며\n 태스크 입력값에따라 가장 마지막에 캡쳐된 사진 또는 동영상이 첨부됩니다.\n\nGmail 보안 설정을 클릭하여 보안 수준이 낮은 앱의 액세스를 사용하도록 설정한 후, 계정을 설정해주세요.</string>
+    
+    <string name="no_connection_history">이전 연결된 장치 정보가 없습니다.\n대상을 선택해 주세요</string>
+    <string name="enable_bluetooth_then_run_again">블루투스 권한 허용 후,\n다시 시도해 주세요.</string>
+    <string name="cant_connect">블루투스 연결 상태를 확인 후,\n다시 시도해 주세요.</string>
+    <string name="connecting">연결중입니다.\n잠시만 기다려주세요.</string>
+    <string name="connected">연결되었습니다.</string>
+    <string name="not_connected">연결되지 않았습니다.</string>
+    <string name="unable_to_connect">연결할 수 없습니다.</string>
+    <string name="disconnected">연결이 해제되었습니다.</string>
+    <string name="task_terminated">태스크가 종료되었습니다.</string>
+    <string name="project_name">현재 프로젝트\n&lt; %1$s &gt;</string>
+    <string name="plug_in_or_use_bluetooth">블루투스를 이용해서 로봇과 연결해주세요.</string>
+    <string name="title_paired_devices">페어링된 장치</string>
+    <string name="show_paired_devices">페어링된 장치 표시</string>
+    <string name="title_new_devices">새로운 장치</string>
+    <string name="refresh_bt_device">장치 새로 검색</string>
+    <string name="none_founded">검색된 장치 없음</string>
+    <string name="activity_not_found">기능을 수행할 수 있는 어플이 없습니다.</string>
+    <string name="activity_can_not_be_run">어플을 실행할 수 없습니다.</string>
+    <string name="not_support_the_device">이 기기에서는 지원하지 않는 기능입니다.</string>
+    <string name="tts_not_supported">TTS 기능을 수행할 수 없습니다.</string>
+    <string name="error_db">프로젝트 정보를 읽을 수 없습니다.</string>
+    <string name="error_communication">에러가 발생했습니다.</string>
+    <string name="error_sdcard">SD card 를 사용할 수 없어 종료합니다.</string>
+    <string name="error_camera_reboot">카메라를 사용할 수 없습니다.\n스마트폰을 재부팅하거나 카메라를 사용하는 어플을 종료해주세요.</string>
+    <string name="error_project_new">프로젝트를 생성하는 중에 에러가 발생했습니다. 특수문자는 없는지 확인해주세요.</string>
+    
+    <string name="project_copy_ok_but_error">프로젝트 복사중 에러가 발생하였습니다.</string>
+    <string name="error_project_copy">프로젝트를 복사하지 못했습니다. 이름이 같지는 않은지, 특수 문자는 없는지 확인해주세요.</string>
+    <string name="error_project_copy_invalid_src_project">프로젝트를 복사하지 못했습니다. 복사할 프로젝트 정보를 읽을 수 없습니다.</string>
+    <string name="error_project_copy_exist">프로젝트명을 변경하지 못했습니다. 같은 이름의 프로젝트가 존재합니다.</string>
+    
+    <string name="project_rename_ok_but_error">프로젝트명 변경중 에러가 발생하였습니다.</string>
+    <string name="error_project_rename">프로젝트명을 변경하지 못했습니다. 이름이 같지는 않은지, 특수 문자는 없는지 확인해주세요.</string>
+    <string name="error_project_rename_invalid_src_project">프로젝트명을 변경하지 못했습니다. 프로젝트 정보를 읽을 수 없습니다.</string>
+    <string name="error_project_rename_exist">프로젝트명을 변경하지 못했습니다. 같은 이름의 프로젝트가 존재합니다.</string>
+    
+    <string name="error_project_delete">프로젝트를 삭제하는 중에 에러가 발생했습니다.\n프로젝트명에 특수문자는 없는지 확인해주세요.</string>
+    <string name="set_accessibility_service">우측 상단의 환경설정을 클릭하여 접근성 서비스와 R+ ENGINEER 사용을 체크해야 사용할 수 있습니다.\n\n사용을 체크하였음에도 동작하지 않는 경우, 체크 해제 후에 다시 사용 체크 하시기 바랍니다.</string>
+    <string name="recognizing">인식중...</string>
+    <string name="camera_captured">%1$s 가 저장되었습니다.</string>
+    <string name="loading_list">목록을 불러오는 중입니다.\n잠시만 기다려주세요.</string>
+    <string name="completing_task_percent">작업을 완료중입니다. (%1$d%%)</string>
+    <string name="completing_task_wait">작업을 완료중입니다. 잠시만 기다려주세요.</string>
+
+    <string name="can_not_edit_item">이 아이템들은 수정할 수 없습니다.</string>
+    <string name="input_new_file_name">새로운 파일명을 입력하세요.</string>
+    <string name="add_user_data_item">등록할 사용자 데이터 (0 ~ 255 의 숫자) 를 입력해주세요.</string>
+	<string name="add_text_item">등록할 문장을 입력해주세요.</string>
+	<string name="add_text_item_1">등록할 문장을 입력해주세요.</string>
+	<string name="add_app_item">등록할 앱을 선택해주세요.</string>
+	<string name="add_phone_item">등록할 번호를 입력해주세요.</string>
+	<string name="add_item_info">등록할 정보를 입력해주세요.</string>
+	<string name="select_new_item_no">새로운 아이템 번호를 선택하세요.</string>
+    <string name="no_item">"등록된 아이템이 없습니다.\n우측 상단의 ' : ' 누른 후 '추가' 버튼을 눌러 등록할 수 있습니다.\n아이템 번호를 누르면 수정할 수 있습니다."</string>
+    <string name="item_added">아이템을 등록하였습니다.</string>
+    <string name="item_changed">아이템이 변경되었습니다.</string>
+    <string name="item_isnt_added">아이템을 등록하는 동안 에러가 발생했습니다.</string>
+    <string name="file_or_folder_not_found_on_sd">SD카드에서 파일 또는 폴더를 찾을 수 없습니다.</string>
+    <string name="item_cant_add">아이템을 더이상 등록할 수 없습니다.</string>
+    <string name="item_deleted">아이템을 삭제하였습니다.</string>
+    <string name="item_isnt_deleted">아이템을 삭제하는 동안 에러가 발생했습니다.</string>
+    <string name="project_added">프로젝트가 추가되었습니다.</string>
+    <string name="project_exist">같은 이름의 프로젝트 있습니다.\n프로젝트 삭제후 추가할 수 있습니다.</string>
+    <string name="project_changed">프로젝트가 변경되었습니다.</string>
+    <string name="project_deleted">프로젝트가 삭제되었습니다.</string>
+    <string name="project_delete_default_notice">기본 프로젝트는 삭제할 수 없습니다.</string>
+    <string name="project_delete_example_notice">예제 프로젝트는 삭제할 수 없습니다.</string>
+    <string name="project_no_example_notice">예제 프로젝트가 없습니다.\n어플을 삭제후 다시 설치해주세요.</string>
+    <string name="project_example_connecting">다운로드 가능한 예제 프로젝트를 확인중입니다.\n잠시만 기다려주세요.</string>
+    <string name="project_example_download_start">예제 프로젝트를 다운로드중입니다.\n잠시만 기다려주세요.</string>
+    <string name="project_example_loading_start">예제 프로젝트를 준비중입니다.\n잠시만 기다려주세요.</string>
+    <string name="project_example_loading_done">예제 프로젝트가 준비되었습니다.</string>
+    <string name="m_task_link_message">태스크 편집, 블루투스를 통한 다운로드 등의 기능을 사용할 수 있습니다.</string>
+    <string name="m_motion_link_message">모션 편집, 블루투스를 통한 다운로드 등의 기능을 사용할 수 있습니다.</string>
+    
+    <string name="xy_position">X 좌표 : %1$d, Y 좌표 : %2$d 가 클릭되었습니다.\n(%1$d, %2$d)</string>
+
+    <string name="wait_for_a_minute">"잠시 기다려 주세요..."</string>
+    <string name="runningFaceDetection" msgid="2293932204708167704">"잠시 기다려 주세요..."</string>
+    <string name="wallpaper" msgid="9222901738515471972">"배경화면을 설정하는 중입니다. 잠시 기다려 주세요..."</string>
+    <string name="savingImage" msgid="3051745378545909260">"사진 저장 중..."</string>
+    <string name="multiface_crop_help" msgid="3127018992717032779">"시작하려면 얼굴을 탭하세요."</string>
+    
+    <string name="speechrecognizer_error_audio">오디오 에러</string>
+    <string name="speechrecognizer_error_client">클라이언트 에러</string>
+    <string name="speechrecognizer_error_network">네트워크 에러</string>
+    <string name="speechrecognizer_error_network_timeout">네트워크 타임아웃 에러</string>
+    <string name="speechrecognizer_error_no_match">일치항목 없음</string>
+    <string name="speechrecognizer_error_recognizer_busy">인식중 에러</string>
+    <string name="speechrecognizer_error_server">서버 에러</string>
+    <string name="speechrecognizer_error_speech_timeout">시간 초과 에러</string>
+    
+    <string name="debug_vision">"감지 위치, 색상 : %1$d, %2$d\n"</string>
+    <string name="debug_sensor_shake">"흔들림 : %1$d\n"</string>
+    <string name="debug_sensor_slope">"기울기 U, D, R, L : %1$d&#xb0;, %2$d&#xb0;, %3$d&#xb0;, %4$d&#xb0;\n"</string>
+    <string name="debug_sensor_light">"조도 : %1$d lux\n"</string>
+    <string name="debug_sensor_magnetic_field">"자기장 : %1$d uT\n"</string>
+    <string name="debug_sensor_orientation">"방향 : %1$d&#xb0;\n"</string>
+    <string name="debug_sensor_decibel">"소음측정 : %1$d dB\n"</string>
+    <string name="debug_touch_area">"터치 1, 2 : %1$d, %2$d\n"</string>
+    <string name="debug_voice_input">"음성 입력 결과 : %1$d\n"</string>
+    <string name="debug_sms">"SMS 수신 번호, 내용 : %1$d, %2$d\n"</string>
+    <string name="debug_status_bar">"상태바 감지 : %1$d\n"</string>
+    
+    <string name="motion_offset_desc_system">"교재에 나와있는 각 예제별 오프셋 설정 방법을 참고하여 로봇의 각 관절을 조정한 후에 모션 오프셋 설정 버튼을 클릭하세요."</string>
+    <string name="motion_offset_desc_custom">"로봇의 각 관절을 조정한 후에 모션 오프셋 설정 버튼을 클릭하세요."</string>
+    <string name="motion_offset_download">모션 오프셋 설정</string>
+    
+    <string name="motion_offset_not_support">이 예제는 모션 오프셋 설정을 지원하지 않습니다.</string>
+    <string name="motion_offset_download_start">모션 오프셋 설정중입니다. 잠시만 기다려주세요.</string>
+    <string name="motion_offset_download_ok">모션 오프셋을 설정 하였습니다.</string>
+    <string name="motion_offset_read_present_position_error">각 관절의 현재 위치를 읽을 수 없습니다.\n다시 모션 오프셋 설정 버튼을 클릭하세요.</string>
+    <string name="motion_offset_ready_error">제어기를 모션 오프셋 설정 준비상태로 전환할 수 없습니다.\n다시 모션 오프셋 설정 버튼을 클릭하세요.</string>
+    <string name="motion_offset_download_error">모션 오프셋을 설정할 수 없습니다.\n다시 모션 오프셋 설정 버튼을 클릭하세요.</string>
+    <string name="motion_offset_download_error_broken_pipe">모션 오프셋을 설정할 수 없습니다.\n다시 로봇과 연결해주세요.</string>
+    <string name="motion_offset_download_error_invalid_controller">잘못된 제어기 정보입니다.\n제어기를 껏다 켠 후,  다시 로봇과 연결해 주세요.</string>
+    <string name="motion_offset_download_error_unknown_controller">제어기 정보를 확인할 수 없습니다.\n다시 모션 오프셋 설정 버튼을 클릭하세요.</string>
+
+    <string name="update_exist">"예제 업데이트 알림.\n다운로드 하려면 'OK' 를 누르세요."</string>
+    <string name="display_menu">"좌측 상단의 메뉴버튼 클릭 또는 화면 왼쪽 끝을 오른쪽으로 드래그 하세요.\n예제를 다운받기 위해서는 인터넷 연결이 필요합니다."</string>
+
+    <string name="update_product">"업데이트"</string>
+    <string name="updateing_product">"업데이트 중입니다. 잠시만 기다려 주세요."</string>
+    <string name="turn_on_wifi">"업데이트를 하려면 WIFI 에 연결되어 있어야 합니다."</string>
+
+    <string name="demo_mode_only">"데모모드에서만 동작합니다"</string>
+    <string name="drr_voice_description">"00:00:00 인 상태에서 저장하면 초기화 됩니다."</string>
+
+    <!-- 프로젝트 예제 이름 -->
+	<string name="example_01">01 Scorpion</string>
+    <string name="example_02">02 Car</string>
+    <string name="example_03">03 Dog</string>
+    <string name="example_04">04 Windmill</string>
+<!--    <string name="example_05">05 청기백기</string>
+    <string name="example_06">06 전자총</string>
+    <string name="example_07">07 룰렛 로봇</string>
+    <string name="example_08">08 스마트 레이싱카</string>
+    <string name="example_09">09 금고</string>
+    <string name="example_10">10 검투사</string>
+    <string name="example_11">11 대포 로봇</string>
+    <string name="example_12">12 알람시계</string>
+    <string name="example_13">13 스마트 탐사차</string>
+    <string name="example_14">14 말하는 로봇</string>
+    <string name="example_15">15 스마트 4족로봇</string>
+    <string name="example_16">16 스마트 강아지</string>
+    <string name="example_17">17 변신 로봇</string>
+    <string name="example_18">18 스마트 드로이드</string> -->
+    
+     <!-- 탭 이름 이름 -->
+    <string name="level_1">1 단계 (1-4)</string>
+    <string name="level_custom">User</string>
+    
+     <!-- 탐색기 관련 -->
+    <string name="new_file_name">파일 이름 :</string>
+    <string name="menu_scan">%1$s 폴더 스캔</string>
+    <string name="home_folder1">RoboPlus</string>
+    <string name="home_folder2">Task</string>
+    <string name="media_scan_search">폴더 및 파일을 검색 중 입니다.</string>
+    <string name="media_scan_delete">폴더 및 파일을 수정 중 입니다.</string>
+    <string name="media_scan_update">폴더 및 파일을 등록 중 입니다.</string>
+    <string name="media_scan_complete">스캔 완료</string>
+    <string name="media_scan_error">스캔 중 에러</string>
+    
+    <!-- 공지사항 -->
+    <string name="notice">알림</string>
+    <string name="notice_context">"
+Please restart the robot before connecting the robot to the app.
+
+If the image is not displayed, initialize the example in the settings.
+
+If the robot does not work, you can download the robot program again via edit -> R + m.Task.
+"</string>
+
+    <string name="function_drr_face">Face</string>
+    <string name="function_drr_voice">Voice</string>
+    <string name="aar_preparing">Preparing...</string>
+    <string name="aar_save">Save</string>
+    <string name="aar_paused">Paused</string>
+    <string name="aar_recording">Recording</string>
+    <string name="aar_playing">Playing</string>
+
+    <string name="function_robotis">ROBOTIS</string>
+    <string name="function_task">R+ m.Task</string>
+    <string name="function_motion">R+ m.Motion</string>
+    <string name="function_motion_offset">모션 오프셋</string>
+
+    <string name="function_vision">비전</string>
+    <string name="function_face_detection">얼굴 감지</string>
+    <string name="function_color_detection">색상 감지</string>
+    <string name="function_motion_detection">움직임 감지</string>
+    <string name="function_line_detection">라인 감지</string>
+    <string name="function_object_classifier">객체 분류</string>
+
+    <string name="function_display">표시</string>
+    <string name="function_background">배경</string>
+    <string name="function_foreground">그림</string>
+    <string name="function_shape">도형</string>
+    <string name="function_text">문자</string>
+    <string name="function_number">숫자</string>
+
+    <string name="function_multimedia">멀티미디어</string>
+    <string name="function_tts">음성 출력</string>
+    <string name="function_voice_recognition">음성 입력</string>
+    <string name="function_instrument">악기</string>
+    <string name="function_volume">볼륨</string>
+    <string name="function_audio_playback">오디오 재생</string>
+    <string name="function_video_playback">동영상 재생</string>
+    <string name="function_record_video">동영상 녹화</string>
+    <string name="function_take_picture">사진 촬영</string>
+
+    <string name="function_sensor">센서</string>
+    <string name="function_shake">흔들림</string>
+    <string name="function_gradient">기울기</string>
+    <string name="function_illumination">조도</string>
+    <string name="function_magnetic_field">자기장</string>
+    <string name="function_direction">방향</string>
+    <string name="function_noise_measurements">소음측정</string>
+    <string name="function_touch">터치</string>
+    <string name="function_gesture">제스처</string>
+
+    <string name="function_other">기타</string>
+    <string name="function_timer">타이머</string>
+    <string name="function_current_time">현재시간</string>
+    <string name="function_vibration">진동</string>
+    <string name="function_flash">플래시</string>
+    <string name="function_application">앱 실행</string>
+    <string name="function_send_email">메일 발송</string>
+    <string name="function_user_data">사용자 데이터</string>
+
+    <string name="save">저장</string>
+    <string name="rpi_setting">RPi 설정</string>
+    <string name="rpi_internet_setting">RPi 인터넷 설정</string>
+    <string name="rpi_camera_setting">RPi 카메라 설정</string>
+    <string name="network_name">네트워크 이름</string>
+    <string name="network_pw">비밀번호</string>
+    <string name="network_connect">연결</string>
+    <string name="rpi_camera_error">카메라 미연결.</string>
+    <string name="rpi_camera_ssid_different">스마트폰 SSID 와 RPI SSID 가 다릅니다.</string>
+    <string name="rpi_camera">RPi ( %1$s ) 카메라</string>
+    <string name="rpi_ssid">SSID ( %1$s )</string>
+    <string name="rpi_camera_refresh">새로고침</string>
+
+    <string name="rpi_version_check">RPi 버전 확인</string>
+    <string name="rpi_version_update">RPi 버전 업데이트</string>
+    <string name="rpi_can_update_check_setting">"RPi 를 업데이트 할 수 있습니다.\n설정에서 확인해주세요."</string>
+    <string name="update_info_yes">YES</string>
+    <string name="update_info_no">NO</string>
+    <string name="update_info_error">"ERROR : "</string>
+    <string name="update_info_img_prg_version">"RPi 이미지 및 프로그램 버전 : "</string>
+    <string name="update_info_ip_status">"IP 할당 유무 : "</string>
+    <string name="update_info_internet_status">"인터넷 연결 상태 : "</string>
+    <string name="update_info_check_internet">"RPi 인터넷 설정을 확인하세요."</string>
+    <string name="update_info_img_version_server">"서버 이미지 버전 : "</string>
+    <string name="update_info_new_image_emanual">"새로운 이미지가 있습니다. 자세한 내용은 http://emanual.robotis.com/ 을 참조해주세요."</string>
+    <string name="update_info_newest">"최신 상태 입니다."</string>
+    <string name="update_info_can_update">"프로그램을 업데이트 할 수 있습니다."</string>
+    <string name="update_info_prg_version_server">"서버 프로그램 버전 : "</string>
+    <string name="update_info_click_to_update">"계속하려면 클릭하세요."</string>
+    <string name="update_info_updating">"업데이트 중입니다."</string>
+    <string name="update_info_update_success">"업데이트 성공"</string>
+    <string name="update_info_rpi_reboot">"제어기의 전원을 껐다가 다시 켜주세요."</string>
+    <string name="update_info_update_failure">"업데이트 실패"</string>
+    <string name="update_info_rpi_cant_check_img_version_server">RPi 가 서버 이미지 버전을 확인할 수 없습니다.</string>
+    <string name="update_info_cant_check_img_prg_version">RPi 의 이미지 및 프로그램 버전을 확인할 수 없습니다.</string>
+    <string name="permission_settings">권한 설정</string>
+    <string name="permission_settings_desc">모든 권한을 허용해주세요.</string>
+    <string name="permission_ok">설정하러 가기</string>
+    <string name="permission_cancel">취소</string>
+    <string name="permission_cancel_desc">앱을 실행할 수 없습니다.</string>
+    <string name="cannot_use_upper_android_11">안드로이드 11 이상에서는 지원하지 않습니다.</string>
+
+
+    <!-- 
+    <string name="ct_phone_direction">핸드폰 방향</string>
+    <string name="ct_camera_direction">카메라 방향</string>
+    <string name="ct_camera_function">카메라 기능</string>
+    <string name="ct_set_detect_color">감지색 지정</string>
+    <string name="ct_record_video">동영상 녹화</string>
+    <string name="ct_take_photo">사진 촬영</string>
+    <string name="ct_face_detect_x_pos">얼굴 감지 (X 좌표)</string>
+    <string name="ct_face_detect_y_pos">얼굴 감지 (Y 좌표)</string>
+    <string name="ct_face_detect_count">얼굴 감지 수</string>
+    <string name="ct_color_detect_x_pos">지정색 감지 (X 좌표)</string>
+    <string name="ct_color_detect_y_pos">지정색 감지 (Y 좌표)</string>
+    <string name="ct_area_detect_x_pos">움직이는 영역 감지 (X 좌표)</string>
+    <string name="ct_area_detect_y_pos">움직이는 영역 감지 (Y 좌표)</string>
+    <string name="ct_line_detectg_x_pos">라인 감지 (X 좌표)</string>
+    <string name="ct_lane_detect_direction">두개의 라인 감지 (진행 방향)</string>
+    <string name="ct_display_bg">배경 이미지 표시</string>
+    <string name="ct_display_fg_pos">전경 이미지 표시 (위치)</string>
+    <string name="ct_display_fg_item">전경 이미지 표시 (아이템)</string>
+    <string name="ct_display_shape_pos">도형 표시 (위치)</string>
+    <string name="ct_display_shape_size">도형 표시 (크기)</string>
+    <string name="ct_display_shape_color">도형 표시 (색상)</string>
+    <string name="ct_display_shape_item">도형 표시 (아이템)</string>
+    <string name="ct_display_text_pos">텍스트 표시 (위치)</string>
+    <string name="ct_display_text_size">텍스트 표시 (크기)</string>
+    <string name="ct_display_text_color">텍스트 표시 (색상)</string>
+    <string name="ct_display_text_item">텍스트 표시 (아이템)</string>
+    <string name="ct_display_number_pos">숫자 표시 (위치)</string>
+    <string name="ct_display_number_size">숫자 표시 (크기)</string>
+    <string name="ct_display_number_color">숫자 표시 (색상)</string>
+    <string name="ct_display_number_value">숫자 표시 (값)</string>
+    <string name="ct_tts">TTS</string>
+    <string name="ct_play_instrument_scale">악기 재생 (음계)</string>
+    <string name="ct_play_instrument_octave">악기 재생 (옥타브)</string>
+    <string name="ct_play_audio">오디오 재생</string>
+    <string name="ct_play_video">동영상 재생</string>
+    <string name="ct_voice_input">음성 입력</string>
+    <string name="ct_voice_input_result">음성 입력 인식 결과</string>
+    <string name="ct_volume">볼륨</string>
+    <string name="ct_sensor_acceleration">가속도</string>
+    <string name="ct_sensor_slope_lr">기울기 (좌우)</string>
+    <string name="ct_sensor_slope_tb">기울기 (상하)</string>
+    <string name="ct_sensor_illuminometor">조도</string>
+    <string name="ct_sensor_magnetic_field">자기장</string>
+    <string name="ct_sensor_direction">방향</string>
+    <string name="ct_sound_detect">소리 감지</string>
+    <string name="ct_touch_pos">터치</string>
+    <string name="ct_sms_number">SMS (전화번호)</string>
+    <string name="ct_sms_context">SMS (내용)</string>
+    <string name="ct_status_bar_context">알림바 (내용)</string>
+    <string name="ct_alarm">알람 (초)</string>
+    <string name="ct_vibration">진동</string>
+    <string name="ct_flash">플래쉬</string>
+    <string name="ct_run_app">앱 실행</string>
+     -->
+</resources>

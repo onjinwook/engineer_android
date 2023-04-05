@@ -1,0 +1,174 @@
+<resources>
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/colorPrimary</item> <!--타이틀바 색상-->
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+
+        <!--<item name="android:colorBackground">@android:color/black</item>-->
+        <!--<item name="android:background">@android:color/black</item>-->
+
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textColorSecondary">@android:color/white</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+
+        <!--        <item name="android:textColor">@android:color/white</item>-->
+    </style>
+
+    <style name="AppTheme.NoActionBar.PageIndicatorSmart" parent="AppTheme.NoActionBar">
+        <item name="vpiIconPageIndicatorStyle">@style/Widget.IconPageIndicator</item>
+        <item name="vpiTabPageIndicatorStyle">@style/Widget.TabPageIndicator</item>
+
+        <item name="android:windowTitleSize">35dip</item>
+        <item name="android:textColorSecondary">@android:color/darker_gray</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar.PageIndicatorSmart.Black" parent="AppTheme.NoActionBar">
+        <item name="vpiIconPageIndicatorStyle">@style/Widget.IconPageIndicator</item>
+        <item name="vpiTabPageIndicatorStyle">@style/Widget.TabPageIndicator</item>
+
+        <item name="android:windowTitleSize">35dip</item>
+
+        <!--<item name="android:textColor">@android:color/black</item>
+        <item name="android:textColorSecondary">@android:color/darker_gray</item>-->
+    </style>
+
+    <style name="AppTheme.PageIndicatorSmart" parent="AppTheme">
+        <item name="vpiIconPageIndicatorStyle">@style/Widget.IconPageIndicator</item>
+        <item name="vpiTabPageIndicatorStyle">@style/Widget.TabPageIndicator</item>
+
+        <item name="actionBarSize">35dip</item>
+        <item name="android:windowTitleSize">35dip</item>
+
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textColorSecondary">@android:color/darker_gray</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+
+    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar"></style>
+
+    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light">
+        <item name="android:colorBackground">@android:color/white</item>
+        <item name="android:textColor">@android:color/black</item>
+    </style>
+
+
+    <style name="FullscreenTheme" parent="AppTheme">
+        <item name="android:actionBarStyle">@style/FullscreenActionBarStyle</item>
+        <item name="android:windowActionBarOverlay">true</item>
+        <item name="android:windowBackground">@null</item>
+        <item name="metaButtonBarStyle">?android:attr/buttonBarStyle</item>
+        <item name="metaButtonBarButtonStyle">?android:attr/buttonBarButtonStyle</item>
+    </style>
+
+    <style name="FullscreenActionBarStyle" parent="Widget.AppCompat.ActionBar">
+        <item name="android:background">@color/black_overlay</item>
+    </style>
+
+
+    <style name="Theme.smart" parent="android:Theme">
+        <item name="android:windowTitleSize">35dip</item>
+        <item name="android:windowTitleBackgroundStyle">@style/WindowTitleBackground</item>
+    </style>
+
+    <style name="WindowTitleBackground">
+        <item name="android:background">@drawable/ab_titlebar_background</item>
+    </style>
+
+    <style name="Theme.smart.whiteLine" parent="android:Theme">
+        <item name="android:windowTitleSize">35dip</item>
+        <item name="android:windowTitleBackgroundStyle">@style/WindowTitleBackgroundWhiteLine</item>
+    </style>
+
+    <style name="WindowTitleBackgroundWhiteLine">
+        <item name="android:background">@drawable/ab_white_bg</item>
+    </style>
+
+    <style name="EditText">
+        <item name="android:singleLine">true</item>
+        <item name="colorControlNormal">#FFFFFF</item>
+        <item name="colorControlActivated">#FFFFFF</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="MyProgressDialogStyle" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="android:textColor">@color/black</item>
+    </style>
+</resources>
+
+
+    <!--
+<resources>
+
+&lt;!&ndash; Base application theme. &ndash;&gt;
+<style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+    &lt;!&ndash; Customize your theme here. &ndash;&gt;
+    <item name="colorPrimary">@color/colorPrimary</item>
+    <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+    <item name="colorAccent">@color/colorAccent</item>
+</style>
+
+<style name="AppTheme.NoActionBar">
+    <item name="windowActionBar">false</item>
+    <item name="windowNoTitle">true</item>
+</style>
+
+<style name="AppTheme.NoActionBar.PageIndicatorSmart" parent="AppTheme.NoActionBar">
+    <item name="vpiIconPageIndicatorStyle">@style/Widget.IconPageIndicator</item>
+    <item name="vpiTabPageIndicatorStyle">@style/Widget.TabPageIndicator</item>
+
+    <item name="android:windowTitleSize">35dip</item>
+    <item name="android:textColor">@android:color/black</item>
+</style>
+
+<style name="AppTheme.PageIndicatorSmart" parent="AppTheme">
+    <item name="vpiIconPageIndicatorStyle">@style/Widget.IconPageIndicator</item>
+    <item name="vpiTabPageIndicatorStyle">@style/Widget.TabPageIndicator</item>
+
+    <item name="actionBarSize">35dip</item>
+    <item name="android:windowTitleSize">35dip</item>
+    <item name="android:textColor">@android:color/black</item>
+</style>
+
+<style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+
+<style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
+
+<style name="FullscreenTheme" parent="AppTheme">
+    <item name="android:actionBarStyle">@style/FullscreenActionBarStyle</item>
+    <item name="android:windowActionBarOverlay">true</item>
+    <item name="android:windowBackground">@null</item>
+    <item name="metaButtonBarStyle">?android:attr/buttonBarStyle</item>
+    <item name="metaButtonBarButtonStyle">?android:attr/buttonBarButtonStyle</item>
+</style>
+
+<style name="FullscreenActionBarStyle" parent="Widget.AppCompat.ActionBar">
+    <item name="android:background">@color/black_overlay</item>
+</style>
+
+
+<style name="Theme.smart" parent="android:Theme">
+    <item name="android:windowTitleSize">35dip</item>
+    <item name="android:windowTitleBackgroundStyle">@style/WindowTitleBackground</item>
+</style>
+
+<style name="WindowTitleBackground">
+    <item name="android:background">@drawable/ab_titlebar_background</item>
+</style>
+
+<style name="Theme.smart.whiteLine" parent="android:Theme">
+    <item name="android:windowTitleSize">35dip</item>
+    <item name="android:windowTitleBackgroundStyle">@style/WindowTitleBackgroundWhiteLine</item>
+</style>
+
+<style name="WindowTitleBackgroundWhiteLine">
+    <item name="android:background">@drawable/ab_white_bg</item>
+</style>
+</resources>-->

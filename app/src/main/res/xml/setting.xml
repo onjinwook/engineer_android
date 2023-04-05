@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" >
+
+    <PreferenceCategory android:title="@string/setting_category_default" >
+
+        <!-- <PreferenceScreen android:title='@string/setting_media_file' android:defaultValue="true" android:key="@string/setting_media_file" android:summary="@string/setting_media_file_summary"/> -->
+        <PreferenceScreen
+            xmlns:android="http://schemas.android.com/apk/res/android"
+            android:key="@string/setting_bluetooth"
+            android:summary="@string/setting_bluetooth_summary"
+            android:title="@string/setting_bluetooth" >
+        </PreferenceScreen>
+        <PreferenceScreen
+            android:key="@string/setting_init_example"
+            android:summary="@string/setting_init_example_summary"
+            android:title="@string/setting_init_example" >
+        </PreferenceScreen>
+        <PreferenceScreen
+            android:key="@string/setting_init_version_info"
+            android:summary="@string/setting_init_version_info_summary"
+            android:title="@string/setting_init_version_info" >
+        </PreferenceScreen>
+        <PreferenceScreen
+            android:key="@string/setting_accessibility_service"
+            android:summary="@string/setting_accessibility_service_summary"
+            android:title="@string/setting_accessibility_service" >
+        </PreferenceScreen>
+        <PreferenceScreen
+            android:key="@string/setting_gesture_distance"
+            android:summary="@string/setting_gesture_distance_summary"
+            android:title="@string/setting_gesture_distance" >
+        </PreferenceScreen>
+        <PreferenceScreen
+            android:key="@string/setting_image_display_in_gallery"
+            android:summary="@string/setting_image_display_in_gallery_summary"
+            android:title="@string/setting_image_display_in_gallery" >
+        </PreferenceScreen>
+        <PreferenceScreenuse_bluetooth
+            android:key="@string/setting_media_scan"
+            android:summary="@string/setting_media_scan_summary"
+            android:title="@string/setting_media_scan" >
+        </PreferenceScreenuse_bluetooth>
+        <PreferenceScreen
+            android:key="@string/setting_update_check"
+            android:summary="@string/setting_update_check_summary"
+            android:title="@string/setting_update_check" >
+        </PreferenceScreen>
+        <PreferenceScreen
+            android:key="@string/setting_version"
+            android:title="@string/setting_version" >
+        </PreferenceScreen>
+    </PreferenceCategory>
+
+</PreferenceScreen>

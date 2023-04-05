@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:title="Products" android:id="@+id/item_product">
+        <menu>
+            <group android:checkableBehavior="single" android:id="@+id/item_product_group" >
+                <item
+                    android:id="@+id/update_product"
+                    android:icon="@drawable/img_empty"
+                    android:title="@string/update_product" />
+                <!--<item
+                    android:id="@+id/nav_product_play700"
+                    android:title="Play700" />
+                <item
+                    android:id="@+id/nav_product_smart1"
+                    android:title="Smart 1" />
+                <item
+                    android:id="@+id/nav_product_smart2"
+                    android:title="Smart 2" />
+                <item
+                    android:id="@+id/nav_product_smart3"
+                    android:title="Smart 3" />
+                <item
+                    android:id="@+id/nav_product_iot"
+                    android:title="IoT" />-->
+            </group>
+        </menu>
+    </item>
+    <item android:title="General" >
+        <menu>
+            <item
+                android:id="@+id/nav_device"
+                android:icon="@drawable/img_empty"
+                android:title="Device list" />
+           <!-- <item
+                android:id="@+id/nav_setting"
+                android:title="환경설정" />-->
+            <item
+                android:id="@+id/nav_emanual"
+                android:icon="@drawable/img_empty"
+                android:title="e-manual" />
+            <item
+                android:id="@+id/nav_version"
+                android:icon="@drawable/img_empty"
+                android:title="Version Info." />
+        </menu>
+    </item>
+</menu>
+
+    <!--<group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_camera"
+            android:icon="@drawable/ic_menu_camera"
+            android:title="Import" />
+        <item
+            android:id="@+id/nav_gallery"
+            android:icon="@drawable/ic_menu_gallery"
+            android:title="Gallery" />
+        <item
+            android:id="@+id/nav_slideshow"
+            android:icon="@drawable/ic_menu_slideshow"
+            android:title="Slideshow" />
+        <item
+            android:id="@+id/nav_manage"
+            android:icon="@drawable/ic_menu_manage"
+            android:title="Tools" />
+    </group>
+
+    <item android:title="Communicate">
+        <menu>
+            <item
+                android:id="@+id/nav_share"
+                android:icon="@drawable/ic_menu_share"
+                android:title="Share" />
+            <item
+                android:id="@+id/nav_send"
+                android:icon="@drawable/ic_menu_send"
+                android:title="Send" />
+        </menu>
+    </item>-->

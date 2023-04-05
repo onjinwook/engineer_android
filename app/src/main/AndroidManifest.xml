@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.robotis.smart">
+
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!--<uses-permission android:name="android.permission.RECEIVE_SMS" />-->
+    <!--<uses-permission android:name="android.permission.READ_SMS" />-->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="com.android.vending.CHECK_LICENSE" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"/>
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+
+    <application
+        android:name="com.robotis.sdk.connection.ApplicationROBOTIS"
+        android:requestLegacyExternalStorage="true"
+        android:allowBackup="true"
+        android:hardwareAccelerated="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:usesCleartextTraffic="true"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+        <provider
+            android:name="android.support.v4.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" >
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+        <activity
+            android:name=".MainActivity"
+            android:label="@string/app_name"
+            android:launchMode="singleTop"
+            android:exported="true"
+            android:theme="@style/AppTheme.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".HomeActivity"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart">
+        </activity>
+        <activity
+            android:name=".SplashActivity"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart">
+        </activity>
+        <!--<activity
+            android:name=".ActivityTest"
+            android:label="@string/title_activity_test"
+            android:theme="@style/AppTheme.NoActionBar" />-->
+        <activity
+            android:name=".SmartActivity"
+            android:configChanges="orientation|screenSize"
+            android:label="@string/app_name"
+            android:launchMode="singleTop"
+            android:exported="true"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart">
+            <intent-filter>
+                <action android:name="com.robotis.smart.SmartActivity" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".SmartMaxActivity"
+            android:configChanges="orientation|screenSize"
+            android:label="@string/app_name"
+            android:launchMode="singleTop"
+            android:exported="true"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart">
+            <intent-filter>
+                <action android:name="com.robotis.smart.SmartActivity" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".FunctionActivity"
+            android:label="@string/use_bluetooth"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".FunctionMaxActivity"
+            android:label="@string/use_bluetooth"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart.Black" />
+        <activity
+            android:name="com.robotis.ui.connection.DeviceListActivity"
+            android:label="@string/setting_bluetooth"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".MotionOffsetActivity"
+            android:label="@string/motion_offset"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".VisionFaceDetectActivity"
+            android:label="@string/face_detect"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".VisionColorDetectActivity"
+            android:label="@string/color_detect"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".VisionMovementDetectActivity"
+            android:label="@string/movement_detect"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".VisionLineFollowertActivity"
+            android:label="@string/line_detect"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".VisionObjectClassifyActivity"
+            android:label="@string/object_classifier"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".VisionObjectClassifyListActivity"
+            android:label="@string/object_classifier"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".VisionObjectDetectActivity"
+            android:label="@string/object_detect"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".NumberActivity"
+            android:label="@string/number"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".CameraRecordActivity"
+            android:label="@string/camera_record"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".CameraCaptureActivity"
+            android:label="@string/camera_capture"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".SensorShakeActivity"
+            android:label="@string/sensor_shake"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".SensorLightActivity"
+            android:label="@string/sensor_light"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".SensorMagneticFieldActivity"
+            android:label="@string/sensor_magnetic_field"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".SensorSlopeActivity"
+            android:label="@string/sensor_slope"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".SensorOrientationActivity"
+            android:label="@string/sensor_orientation"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".SensorDecibelActivity"
+            android:label="@string/sensor_decibel"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".TouchActivity"
+            android:label="@string/touch"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".VolumeActivity"
+            android:label="@string/volume"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".VibrationActivity"
+            android:label="@string/vibration"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".FlashActivity"
+            android:configChanges="orientation"
+            android:label="@string/flash"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".TimerActivity"
+            android:label="@string/timer"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".TimeActivity"
+            android:label="@string/time"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".GmailActivity"
+            android:label="@string/gmail"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".BackgroundImageActivity"
+            android:label="@string/background_image"
+            android:launchMode="singleTop"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".ForegroundImageActivity"
+            android:label="@string/foreground_image"
+            android:launchMode="singleTop"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".PreViewActivity"
+            android:configChanges="orientation"
+            android:label="@string/preview"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".RPiSettingActivity"
+            android:configChanges="orientation"
+            android:windowSoftInputMode="stateAlwaysHidden"
+            android:label="@string/rpi_setting"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".DrrFaceActivity"
+            android:configChanges="orientation"
+            android:screenOrientation="sensorLandscape"
+            android:label="@string/function_drr_face"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name="com.robotis.audioRecorder.AudioRecorderActivity"
+            android:configChanges="orientation|screenSize"
+            android:label="@string/function_drr_voice"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".TextListActivity"
+            android:label="@string/text"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".UserDataListActivity"
+            android:label="@string/user_data"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name="com.robotis.camera.CropImage"
+            android:label="@string/crop_image"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".AudioActivity"
+            android:label="@string/play_audio"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".ActionPickAudioActivity"
+            android:label="@string/pic_audio_file"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".ShapeListActivity"
+            android:label="@string/shape"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".VideoActivity"
+            android:label="@string/play_video"
+            android:launchMode="singleTop"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".TextToSpeechListActivity"
+            android:label="@string/tts"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".SpeechToTextListActivity"
+            android:label="@string/stt"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".MusicalInstrumentListActivity"
+            android:label="@string/musical_instrument"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".GestureListActivity"
+            android:configChanges="orientation"
+            android:label="@string/gesture"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".AppListActivity"
+            android:label="@string/installed_app"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".StatusbarListActivity"
+            android:label="@string/statusbar"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".SmsListActivity"
+            android:label="@string/sms"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
+        <activity
+            android:name=".SettingActivity"
+            android:configChanges="orientation"
+            android:label="@string/setting"
+            android:theme="@style/AppTheme.PageIndicatorSmart" />
+        <activity
+            android:name=".SettingMaxActivity"
+            android:configChanges="orientation"
+            android:label="@string/setting"
+            android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart.Black" />
+        <activity
+            android:name=".ExplorerActivity"
+            android:theme="@android:style/Theme.Dialog" />
+
+        <!--<service-->
+            <!--android:name=".SmartAccessibilityService"-->
+            <!--android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">-->
+            <!--<intent-filter>-->
+                <!--<action android:name="android.accessibilityservice.AccessibilityService" />-->
+            <!--</intent-filter>-->
+
+            <!--<meta-data-->
+                <!--android:name="android.accessibilityservice"-->
+                <!--android:resource="@xml/accessibilityservice" />-->
+        <!--</service>-->
+        <service
+            android:name="com.robotis.gestures.GestureRecognitionService"
+            android:enabled="true"
+            android:label="GestureRecognitionService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.robotis.smart.gestures.GESTURE_RECOGNIZER" />
+            </intent-filter>
+        </service>
+
+        <receiver android:name=".BrReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.robotis.smart.SmartActivity" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name="com.robotis.sdk.connection.UartService"
+            android:enabled="true"
+            android:exported="true" />
+    </application>
+
+</manifest>

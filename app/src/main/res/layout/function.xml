@@ -1,0 +1,1159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/max_background"
+    android:orientation="vertical">
+
+    <android.support.design.widget.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:theme="@style/AppTheme.AppBarOverlay">
+
+        <android.support.v7.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="35dip"
+            android:background="?attr/colorPrimary"
+            app:popupTheme="@style/AppTheme.PopupOverlay" />
+
+    </android.support.design.widget.AppBarLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="10dp"
+        android:background="#FFFFFFFF">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/item_all"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!--카테고리 시작-->
+                <LinearLayout
+                    android:id="@+id/my_drr_layout"
+                    android:visibility="gone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:padding="10dp"
+                        android:text="Dr.R"
+                        android:textColor="@color/max_text_first_color" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="3"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_drr_face"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_drr_face"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:id="@+id/function_drr_voice"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_drr_voice"
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1px"
+                    android:background="@color/max_background" />
+
+                <!--카테고리 시작-->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:padding="10dp"
+                        android:text="@string/function_robotis"
+                        android:textColor="@color/max_text_first_color" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="3"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_task"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_task"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:id="@+id/function_motion"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_motion"
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_motion_offset"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_motion_offset"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:padding="10dp"
+                                android:text=""
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1px"
+                    android:background="@color/max_background" />
+
+                <!--카테고리 시작-->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:padding="10dp"
+                        android:text="@string/function_vision"
+                        android:textColor="@color/max_text_first_color" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="3"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_face_detection"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_face_detection"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:id="@+id/function_color_detection"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_color_detection"
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_motion_detection"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_motion_detection"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:id="@+id/function_line_detection"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_line_detection"
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_object_classifier"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_object_classifier"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:padding="10dp"
+                                android:text=""
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1px"
+                    android:background="@color/max_background" />
+
+                <!--카테고리 시작-->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:padding="10dp"
+                        android:text="@string/function_display"
+                        android:textColor="@color/max_text_first_color" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="3"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_background"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_background"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:id="@+id/function_foreground"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_foreground"
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_shape"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_shape"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:id="@+id/function_text"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_text"
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_number"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_number"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:padding="10dp"
+                                android:text=""
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1px"
+                    android:background="@color/max_background" />
+
+
+                <!--카테고리 시작-->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:padding="10dp"
+                        android:text="@string/function_multimedia"
+                        android:textColor="@color/max_text_first_color" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="3"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_tts"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_tts"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:id="@+id/function_voice_recognition"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_voice_recognition"
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_instrument"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_instrument"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:id="@+id/function_volume"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_volume"
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_audio_playback"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_audio_playback"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:id="@+id/function_video_playback"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_video_playback"
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_record_video"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_record_video"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:id="@+id/function_take_picture"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_take_picture"
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1px"
+                    android:background="@color/max_background" />
+
+
+                <!--카테고리 시작-->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:padding="10dp"
+                        android:text="@string/function_sensor"
+                        android:textColor="@color/max_text_first_color" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="3"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_shake"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_shake"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:id="@+id/function_gradient"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_gradient"
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_illumination"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_illumination"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:id="@+id/function_magnetic_field"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_magnetic_field"
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_direction"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_direction"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:id="@+id/function_noise_measurements"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_noise_measurements"
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_touch"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_touch"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:id="@+id/function_gesture"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_gesture"
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1px"
+                    android:background="@color/max_background" />
+
+
+                <!--카테고리 시작-->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:padding="10dp"
+                        android:text="@string/function_other"
+                        android:textColor="@color/max_text_first_color" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="3"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_timer"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_timer"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:id="@+id/function_current_time"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_current_time"
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_vibration"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_vibration"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:id="@+id/function_flash"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_flash"
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_application"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_application"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:id="@+id/function_send_email"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_send_email"
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_user_data"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_user_data"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text=""
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1px"
+                    android:background="@color/max_background" />
+            </LinearLayout>
+
+            <!--편집 가능한 -->
+
+            <LinearLayout
+                android:id="@+id/item_editable"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!--카테고리 시작-->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:padding="10dp"
+                        android:text="@string/function_display"
+                        android:textColor="@color/max_text_first_color" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="3"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_background2"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_background"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:id="@+id/function_foreground2"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_foreground"
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_text2"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_text"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text=""
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1px"
+                    android:background="@color/max_background" />
+
+                <!--카테고리 시작-->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:padding="10dp"
+                        android:text="@string/function_multimedia"
+                        android:textColor="@color/max_text_first_color" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="3"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_tts2"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_tts"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:id="@+id/function_voice_recognition2"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_voice_recognition"
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_audio_playback2"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_audio_playback"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:id="@+id/function_video_playback2"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_video_playback"
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1px"
+                    android:background="@color/max_background" />
+
+                <!--카테고리 시작-->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:padding="10dp"
+                        android:text="@string/function_sensor"
+                        android:textColor="@color/max_text_first_color" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="3"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+
+                            <TextView
+                                android:id="@+id/function_gesture2"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_gesture"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text=""
+                                android:textColor="@color/max_text_second_color" />
+
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1px"
+                    android:background="@color/max_background" />
+
+
+                <!--카테고리 시작-->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:padding="10dp"
+                        android:text="@string/function_other"
+                        android:textColor="@color/max_text_first_color" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="3"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/function_application2"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_application"
+                                android:textColor="@color/max_text_second_color" />
+
+                            <TextView
+                                android:id="@+id/function_user_data2"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:drawableStart="@drawable/ico_arr"
+                                android:drawablePadding="5dp"
+                                android:focusable="true"
+                                android:padding="10dp"
+                                android:text="@string/function_user_data"
+                                android:textColor="@color/max_text_second_color" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1px"
+                    android:background="@color/max_background" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

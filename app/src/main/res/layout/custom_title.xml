@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/customTitle"
+    android:layout_width="fill_parent"
+    android:layout_height="match_parent" >
+
+    <ImageView
+        android:id="@+id/logo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone"
+        android:src="@drawable/ic_robotis_ollobot" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center_vertical"
+        android:orientation="horizontal" >
+
+        <TextView
+            android:id="@+id/titleLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:paddingLeft="5dp"
+            android:textColor="@drawable/titlebar_text_selector"
+            android:textStyle="bold" 
+            android:visibility="gone"/>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/setting"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_gravity="right|center_vertical"
+            android:gravity="center_vertical"
+            android:drawableLeft="@drawable/ic_setting_selector"
+            android:textColor="@drawable/titlebar_text_selector"
+            android:textStyle="bold"
+            android:paddingRight="5dp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/accessibility"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_gravity="right|center_vertical"
+            android:gravity="center_vertical"
+            android:drawableLeft="@drawable/ic_setting_selector"
+            android:textColor="@drawable/titlebar_text_selector"
+            android:textStyle="bold"
+            android:paddingRight="5dp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/microphone"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_gravity="right|center_vertical"
+            android:gravity="center_vertical"
+            android:drawableLeft="@drawable/ic_microphone_selector"
+            android:textColor="@drawable/titlebar_text_selector"
+            android:textStyle="bold"
+            android:paddingRight="5dp"
+            android:visibility="gone" />
+
+		<TextView
+            android:id="@+id/titleMenu2"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:textColor="@drawable/titlebar_text_selector"
+            android:textStyle="bold"
+            android:paddingRight="5dp"
+            android:visibility="gone" />
+        
+        <TextView
+            android:id="@+id/titleMenu"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:textColor="@drawable/titlebar_text_selector"
+            android:textStyle="bold"
+            android:paddingRight="5dp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+</FrameLayout>

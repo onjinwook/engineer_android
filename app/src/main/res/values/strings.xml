@@ -1,0 +1,517 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">R+ ENGINEER</string>
+    <string name="label_smart">R+ ENGINEER</string>
+
+    <string name="use_bluetooth">using bluetooth</string>
+
+    <string name="new_task">write new task</string>
+    <string name="input_new_task_name">typing new name of task</string>
+    <string name="error_new_task_name">unavailable name of task</string>
+    <string name="file_exist">File is already exist. Entering other name</string>
+    <string name="task_cant_be_deleted">"Can't erase chosen task."</string>
+    <string name="task_deleted">Taks is removed</string>
+    <string name="delete_with_long_click">You can delete it during pushing.</string>
+
+    <string name="new_motion">write a new motion</string>
+    <string name="input_new_motion_name">typing new name of task</string>
+    <string name="error_new_motion_name">unavailable name of task</string>
+    <string name="motion_cant_be_deleted">"Can't erase chosen motion"</string>
+    <string name="motion_deleted">motion is removed </string>
+
+    <string name="label_smart_project_custom">user project</string>
+    <string name="label_smart_project_example">example project</string>
+
+    <string name="label_confirm">Confirm</string>
+    <string name="label_cancel">Cancel</string>
+    <string name="label_delete">Delete</string>
+    <string name="label_ready">ready</string>
+    <string name="label_insert">enrollment</string>
+    <string name="label_init">Reset</string>
+    <string name="label_close">close</string>
+    <string name="label_edit">Edit</string>
+
+    <string name="system">system</string>
+    <string name="project_manage">project management</string>
+    <string name="project_new">Create a New Project</string>
+    <string name="name_project">Name your Project</string>
+    <string name="project_change">change project</string>
+    <string name="project_copy">Copy Project</string>
+    <string name="project_rename">change name of project</string>
+    <string name="project_delete">Delete Project</string>
+    <string name="project_example">project example</string>
+    <string name="project_share">sharing project</string>
+    <string name="run_on_prev_device">start</string>
+    <string name="m_task">R+ m.Task</string>
+    <string name="m_task2">R+ m.Task2</string>
+    <string name="m_motion">R+ m.Motion</string>
+    <string name="motion_offset">motion offset</string>
+    <string name="modifiable_items">Modifiable items</string>
+    <string name="all_items">All items</string>
+
+    <string name="select_device">device select</string>
+    <string name="retry">repeated attempt</string>
+
+    <string name="setting">Settings</string>
+    <string name="setting_category_default">Default Setup</string>
+    <!--  <string name="setting_media_file">setting_media_file</string>
+    <string name="setting_media_file_summary">hide or denote media file from gallery</string>
+    <string name="setting_media_file_show">denote media file</string>
+    <string name="setting_media_file_hide">hidie media file</string>
+  <string name="setting_media_file_show_detail">it will take several time frome minutes to hour to regist hidden image again  </string>
+  <string name="setting_media_file_hide_detail">media file will not show on the gallery.\n thumb nail of hidden media files will not show, moreover if you add background and panorama image or others, those not show on the list\n It will take several time for regist hidden image again\n\n Some devices can't work in this process</string>
+  <string name="media_scanner_is_running">media scanner is working. retry it after a few minutes. It will take several time to complete</string>    -->
+    <string name="setting_version">Version Information</string>
+    <string name="setting_developer_mode">It is for Test. When the App is restarted, the function that is activated is reinitialized.</string>
+
+    <string name="setting_bluetooth">Connect to Robot</string>
+    <string name="setting_bluetooth_summary">Select Bluetooth device.</string>
+    <string name="setting_accessibility_service">Accessibility Settings</string>
+    <string name="setting_accessibility_service_summary">Modify accessibility settings.</string>
+    <string name="setting_gesture_distance">Range of Gesture Error Settng </string>
+    <string name="setting_gesture_distance_summary">Gesture tolerance setting</string>
+    <string name="setting_gesture_distance_description">If you set lower tolerance, only right motion will detect. The other way, when you set higher tolerance, detection ratio will high, but it makes possible that other similar motion will detect.(Defalt value is 15)</string>
+    <string name="setting_init_example">Reset Example</string>
+    <string name="setting_init_example_summary">"Contents (including code / images) of selected %1$s examples will be deleted."</string>
+    <string name="setting_init_example_summary2">"Contents (including code / images) of selected examples will be deleted."</string>
+    <string name="setting_image_display_in_gallery">Display example image on gallery</string>
+    <string name="setting_image_display_in_gallery_summary">"Several smart device won't work."</string>
+    <string name="setting_image_display_in_gallery_none">setting status by click</string>
+    <string name="setting_media_scan">Scanning media</string>
+    <string name="setting_media_scan_summary">"If folder or file doesn't display on PC, it might be solved after scanning and reconnecting."</string>
+    <string name="setting_image_display_in_gallery_on">Displays</string>
+    <string name="setting_image_display_in_gallery_off">Not displayed</string>
+    <string name="setting_update_check">Update</string>
+    <string name="setting_update_check_summary">Run the update check and download in the selected Internet setting. Data charges may apply when using mobile data.</string>
+    <string name="setting_update_check_wifi">Wifi only</string>
+    <string name="setting_update_check_mobile_data">Wifi + Mobile data</string>
+    <string name="setting_init_version_info">Reset Update Info</string>
+    <string name="setting_init_version_info_summary">"Reset the update information of %1$s to download examples."</string>
+
+    <string name="setting_reference">Reference</string>
+    <string name="setting_reference_3d_print">3D Printing</string>
+    <string name="setting_reference_hw_upgrade">H/W Upgrade</string>
+    <string name="setting_max_lab">ENGINEER LAB</string>
+    <string name="setting_lab">ENGINEER LAB</string>
+    <string name="setting_max_lab_ar">[Beta] AR Fighting Game</string>
+    <string name="setting_max_lab_controller">[Beta] Controller</string>
+
+    <string name="comming_soon">Comming soon.</string>
+    <string name="category_spoon_desc">Please select an example.</string>
+    <string name="category_custom_desc">The project you created is displayed.</string>
+
+    <string name="vision">Vision</string>
+    <string name="face_detect">Face Detection</string>
+    <string name="color_detect">Color Detection</string>
+    <string name="movement_detect">Motion Detection</string>
+    <string name="line_detect">Line Detection</string>
+    <string name="object_classifier">Object Classifier</string>
+    <string name="object_detect">Object Detection</string>
+
+    <string name="display">Display</string>
+    <string name="background_image">Background</string>
+    <string name="foreground_image">Foreground</string>
+    <string name="text">Text</string>
+    <string name="phone_number">Phone number</string>
+    <string name="number">Number</string>
+    <string name="shape">Shape</string>
+    <string name="shape_circle">Circle</string>
+    <string name="shape_rectangle">Square</string>
+    <string name="shape_triangle">Triangle</string>
+
+    <string name="multimedia">Multimedia</string>
+    <string name="play_video">Video Playback</string>
+    <string name="play_audio">Audio Playback</string>
+    <string name="camera_record">Record Video</string>
+    <string name="camera_capture">Take Picture</string>
+    <string name="tts">Text-to-Speech</string>
+    <string name="stt">Voice Recognition</string>
+    <string name="crop_image">Image Cropping</string>
+    <string name="musical_instrument">Instrument</string>
+    <string name="octave_scale">Octave &#38; Octave scale</string>
+
+    <string name="sensor">Sensor</string>
+    <string name="sensor_speed">Velocity</string>
+    <string name="sensor_shake">Shake</string>
+    <string name="sensor_light">Illumination</string>
+    <string name="sensor_magnetic_field">Magnetic field</string>
+    <string name="sensor_slope">Gradient</string>
+    <string name="sensor_orientation">Direction</string>
+    <string name="sensor_decibel">Noise measurements</string>
+    <string name="touch">Touch</string>
+    <string name="gesture">Gesture</string>
+
+    <string name="general">Other</string>
+    <string name="volume">Volume</string>
+    <string name="vibration">Vibration</string>
+    <string name="flash">Flash</string>
+    <string name="installed_app">Application</string>
+    <string name="timer">Timer</string>
+    <string name="time">Current time</string>
+    <string name="statusbar">Status Bar</string>
+    <string name="sms">Received SMS</string>
+    <string name="gmail">Send email</string>
+    <string name="user_data">User data</string>
+
+    <string name="no_display_again">no display again</string>
+
+    <string name="exit_smart_activity_title">Exit Menu</string>
+    <string name="exit_smart_activity_description">Go to project selection?</string>
+    <string name="do_you_want_save_it">Do you want to save it?</string>
+    <string name="msg_save">Save</string>
+    <string name="msg_exit">Exit</string>
+
+    <string name="auto_display_fg_on_face_detection">auto displaying panorama image (using example image) </string>
+    <string name="statusbar_description">The color of chosen will be displayed in different color, only when the displayed message on statusbar matching</string>
+    <string name="sms_description">When SMS context or sending number is match, color of chosen item is displayed in different color</string>
+    <!--<string name="stt_description">Search for words in your list by clicking on the microphone icon and speaking that word into your microphone. If the word is recognized as part of your list, it will be highlighted in your list.</string>-->
+    <string name="stt_description">If the word is recognized as part of your list, it will be highlighted in your list.</string>
+    <string name="volume_description">Volume Level : %1$d</string>
+    <string name="vibration_description">vibration time : %1$d / 100 sec</string>
+    <string name="shake_description">setting value for test s: %1$d</string>
+    <string name="number_description">Enter Value between 0-255\n\nThis function does not work.</string>
+    <string name="timer_description">Timer value : %1$d second (%2$d hours %3$d minutes %4$d seconds)</string>
+    <string name="musical_instrument_description">"Few instruments won't working depends on setting octave, when under default value (3 octave). Please checking octave and scale"</string>
+    <string name="octave_description">Value of octave : %1$d</string>
+    <string name="zoom_description">Zoom : %1$d</string>
+    <string name="min_oc_value_description">"Min object classifier value : %1$f\n(Setting is save by examples.)"</string>
+    <string name="size_description">Size : %1$d</string>
+    <string name="camera_record_description">The recorded video will be stored in your gallery</string>
+    <string name="camera_capture_description">The picture will be stored in your gallery</string>
+    <string name="accessibility_service_description">"By using displayed message(messenger service etc...) on statusbar, let's contol the robot."</string>
+    <string name="gesture_description">After motion is dected, most similar gesture will dispaly with the vlaue of error</string>
+    <string name="gesture_description_result">%1$s.%2$s (error : %3$s)</string>
+    <string name="gesture_description_add">After entering name and discription of gesture, click the \'READY\' button. If the motion is detecting over the default velocity in standby status, \'REGISTER\' button will on activation with \'BEE\' sound</string>
+    <string name="back_button_message">After \'BACKWARD\'button one more time, it will exit</string>
+
+    <string name="label_calibration">you can modify/cancel the value by click the image after lying on flat surface.</string>
+    <string name="label_fix_orientation">fixing screen</string>
+    <string name="label_speed_value">velocity (cm/s)</string>
+    <string name="label_shake_cur_value">current detection value</string>
+    <string name="label_light">current illumination(lux)</string>
+    <string name="label_magnetic_field">current magnetic field (uT)</string>
+    <string name="label_orientation">direction (&#xb0;)</string>
+    <string name="label_orientation_desc">"N : 0&#xb0; E : 90&#xb0; S : 180&#xb0; W : 270&#xb0;\n(Value depends on the divec and envrionments, direction of device's upper side is default)"</string>
+    <string name="label_decibel">measuring value (dB)</string>
+    <string name="label_decibel_desc">value depends on the device</string>
+    <string name="label_current_value">current value : %1$s</string>
+    <string name="label_show_function_can_add_only">Display the fucntion which can modify item</string>
+    <string name="label_project_description">Controller will connect by click the project. \n items are can be edit while pushing the project </string>
+    <string name="label_edit_item_description">Can be modify the item by click the number of the left side </string>
+
+    <string name="label_shake_min_value">minimum dectection value</string>
+    <string name="label_left_value">gradient (left&#xb0;)</string>
+    <string name="label_right_value">gradient (right&#xb0;)</string>
+    <string name="label_up_value">gradient (up&#xb0;)</string>
+    <string name="label_down_value">gradient (down&#xb0;)</string>
+    <string name="label_input_order">Speak to Me</string>
+    <string name="label_recognizing">Recognizing</string>
+
+    <string name="color_unknow">undected</string>
+    <string name="color_black">black</string>
+    <string name="color_red">red</string>
+    <string name="color_green">green</string>
+    <string name="color_blue">blue</string>
+
+    <string name="not_mached">No Matching Result</string>
+    <string name="set">It has been set</string>
+    <string name="canceled">It has been cancel</string>
+    <string name="train_list_description">Increasing the recognition ratio by register the context. registered context will delete only if item is deleted.</string>
+    <string name="no_train_list_description">registered or recognized context doese not exist </string>
+
+    <string name="add_item">Add</string>
+    <string name="change_item_no">Change Index</string>
+    <string name="replace_item">Change</string>
+    <string name="delete_item">Delete</string>
+    <string name="train_item">Train</string>
+
+    <string name="preview">Preview</string>
+    <string name="pic_audio_file">select audio file</string>
+    <string name="camera">Camera Capture</string>
+    <string name="video_camera">Record Video</string>
+    <string name="gallery">Gallery</string>
+    <string name="internal">Internal Memory</string>
+    <string name="external">External Storage</string>
+    <string name="add_item_from_camera">Take Picture</string>
+    <string name="add_item_from_gallery">Select from Gallery</string>
+    <string name="add_item_from_camera_1">Record Video</string>
+    <string name="add_item_from_gallery_1">Select from Gallery</string>
+    <string name="add_item_from_file_1">Select from file</string>
+    <string name="add_item_from_internal">Internal Memory</string>
+    <string name="add_item_from_external">External Storage</string>
+    <string name="add_item_from_record">Record</string>
+    <string name="add_item_phone">adding phone number</string>
+    <string name="add_item_text">adding sentece</string>
+    <string name="gesture_item_text">name of gesture</string>
+    <string name="gesture_item_description">description of gesture</string>
+
+    <string name="send_gmail_lesssecureapps">Gmail security setting</string>
+    <string name="send_gmail_setting">Gmail accounts setting</string>
+    <string name="send_gmail_address">Gmail address (ID only)</string>
+    <string name="send_gmail_password">password</string>
+    <string name="send_gmail_test">sending email test</string>
+    <string name="send_gmail_error">fail to send email\nPlease, check the Gmail accounts information or internet connection</string>
+    <string name="send_gmail_ok">Email is sent</string>
+    <string name="send_gmail_ing">Sending email</string>
+    <string name="send_gmail_title">ROBOTIS App mail</string>
+    <string name="send_gmail_body">Sended email by ROBOTIS App</string>
+    <string name="send_gmail_desc">"setting accounts apply to all the projects\nOnly can use current device, can't copy to others.\n\nIf you don't set-up To, Address from From will be sending\n Depends on Task input value, captured photo or video will attach on the last.\n\nClick the Gmail security setting, try to set-up for use access of low security level application, then setting the accounts."</string>
+
+    <string name="no_connection_history">"Can't find previous divice information.\nselct object"</string>
+    <string name="enable_bluetooth_then_run_again">After allow the bluetooth authority,\nTry again</string>
+    <string name="cant_connect">After checking the bluetooth connection status \nTry again</string>
+    <string name="connecting">connecting now\nwait for a minute</string>
+    <string name="connected">connect</string>
+    <string name="not_connected">not connect</string>
+    <string name="unable_to_connect">unable to connect</string>
+    <string name="disconnected">disconnect</string>
+    <string name="task_terminated">Task has been terminated.</string>
+    <string name="project_name">current project\n&lt; %1$s &gt;</string>
+    <string name="plug_in_or_use_bluetooth">Pairing with your robot by using bluetooth</string>
+    <string name="title_paired_devices">paired device</string>
+    <string name="show_paired_devices">display paired device</string>
+    <string name="title_new_devices">new device</string>
+    <string name="refresh_bt_device">Searching device</string>
+    <string name="none_founded">"Can't find device"</string>
+    <string name="activity_not_found">"Can't find right purpose application"</string>
+    <string name="activity_can_not_be_run">"Can't open application"</string>
+    <string name="not_support_the_device">"Can't be used in this device"</string>
+    <string name="tts_not_supported">"Can't run TTS function"</string>
+    <string name="error_db">"Can't read project information"</string>
+    <string name="error_communication">ERROR</string>
+    <string name="error_sdcard">"Exit cause can't use the SD card"</string>
+    <string name="error_camera_reboot">"Can't use camera.\nPlease, reset the smartphone or exit from application which camera is used"</string>
+    <string name="error_project_new">"An error has occured while creating file. Check that there aren't any special character has existed"</string>
+
+    <string name="project_copy_ok_but_error">An error has occured while copying project</string>
+    <string name="error_project_copy">"Can't copy the project. Please, Check that the project have same name or special character"</string>
+    <string name="error_project_copy_invalid_src_project">"Can't copy the project. Can't read information of project to be copied"</string>
+    <string name="error_project_copy_exist">"Can't modify the project's name. A project of the same name already exist."</string>
+
+    <string name="project_rename_ok_but_error">"An error has occurred while changing project's name"</string>
+    <string name="error_project_rename">"Can't modify the project's name. Check that there aren't any special charater has existed"</string>
+    <string name="error_project_rename_invalid_src_project">"Can't modify the project's name. Can't read information of project"</string>
+    <string name="error_project_rename_exist">"Can't modify the project's name. A project of the same name already exist."</string>
+
+    <string name="error_project_delete">"An error has occured while deleting project.\n Check that there aren't any special character has existed in project's name"</string>
+    <string name="set_accessibility_service">"You can use it by click the setting which location on right upper side, check accessibility service and using R+ ENGINEER.\n\nIf it doesn't work even though the 'use'is checked, Please check the 'use again after release it."</string>
+    <string name="recognizing">working recognition...</string>
+    <string name="camera_captured">%1$s is stored</string>
+    <string name="loading_list">Loading the list.\nWait for a minute.</string>
+    <string name="completing_task_percent">Finishing the process (%1$d%%)</string>
+    <string name="completing_task_wait">Finishing the process. Wait for a minute.</string>
+
+    <string name="can_not_edit_item">"These items can't be modified."</string>
+    <string name="input_new_file_name">Typing new name of file.</string>
+    <string name="add_user_data_item">Select the user data (Number between 0 and 255) to register.</string>
+    <string name="add_text_item">Enter Character(s).</string>
+    <string name="add_text_item_1">Input Text.</string>
+    <string name="add_app_item">Select the application to register.</string>
+    <string name="add_phone_item">Select the number to register.</string>
+    <string name="add_item_info">Select the information to register</string>
+    <string name="select_new_item_no">"Select New Number"</string>
+    <string name="no_item">"There are no existing items.\nAdd an item by clicking ' : ' and 'Add' which location on right upper side.\nEdit an item by clicking the item number."</string>
+    <string name="item_added">Item has been created</string>
+    <string name="item_changed">Item has been changed</string>
+    <string name="item_isnt_added">An error has occurred while registering the item.</string>
+    <string name="file_or_folder_not_found_on_sd">Can not find file or folder on SD card.</string>
+    <string name="item_cant_add">"Can't register item anymore."</string>
+    <string name="item_deleted">Item has been deleted.</string>
+    <string name="item_isnt_deleted">An error has occured while deleting the item.</string>
+    <string name="project_added">Project has been added</string>
+    <string name="project_exist">A project of the same name already exist.\nYou can add it after deleting the project</string>
+    <string name="project_changed">Projcet has been changed.</string>
+    <string name="project_deleted">Project has been deleted.</string>
+    <string name="project_delete_default_notice">"Can't erase default projects."</string>
+    <string name="project_delete_example_notice">"Can't erase sample projects."</string>
+    <string name="project_no_example_notice">S"ample projects doen't exist.\nPlease, reinstall the application after erase it."</string>
+    <string name="project_example_connecting">Searching the example project which can be downloaded.\nWait for a miniute.</string>
+    <string name="project_example_download_start">Downloading the sample project.\nWait for a minute. </string>
+    <string name="project_example_loading_start">Preparing the sample project.\mWait for a minute.</string>
+    <string name="project_example_loading_done">Sample project has been prepared.</string>
+    <string name="m_task_link_message">You can use task edit, download through the bluetooth and more function.</string>
+    <string name="m_motion_link_message">You can use motion edit, download through the bluetooth and more function.</string>
+
+    <string name="xy_position">X coordinate : %1$d, Y coordinate : %2$d is clicked.\n(%1$d, %2$d)</string>
+
+    <string name="wait_for_a_minute">"Wait for a minute..."</string>
+    <string name="runningFaceDetection" msgid="2293932204708167704">"Wait for a minute..."</string>
+    <string name="wallpaper" msgid="9222901738515471972">"Background is setting now.Wait for a minute..."</string>
+    <string name="savingImage" msgid="3051745378545909260">"Saving picture..."</string>
+    <string name="multiface_crop_help" msgid="3127018992717032779">"If you try to run, please tab the face"</string>
+
+    <string name="speechrecognizer_error_audio">Audio error</string>
+    <string name="speechrecognizer_error_client">Client error</string>
+    <string name="speechrecognizer_error_network">Network error</string>
+    <string name="speechrecognizer_error_network_timeout">Network timeout error</string>
+    <string name="speechrecognizer_error_no_match">No matching file.</string>
+    <string name="speechrecognizer_error_recognizer_busy">Error during recognition</string>
+    <string name="speechrecognizer_error_server">Server error</string>
+    <string name="speechrecognizer_error_speech_timeout">Timed out</string>
+
+    <string name="debug_vision">"Detection location, color : %1$d, %2$d\n"</string>
+    <string name="debug_sensor_shake">"shake : %1$d\n"</string>
+    <string name="debug_sensor_slope">"gradient U, D, R, L : %1$d&#xb0;, %2$d&#xb0;, %3$d&#xb0;, %4$d&#xb0;\n"</string>
+    <string name="debug_sensor_light">"Illumination : %1$d lux\n"</string>
+    <string name="debug_sensor_magnetic_field">"Magnetic field: %1$d uT\n"</string>
+    <string name="debug_sensor_orientation">"Direction : %1$d&#xb0;\n"</string>
+    <string name="debug_sensor_decibel">"Noise detection : %1$d dB\n"</string>
+    <string name="debug_touch_area">"Touch 1, 2 : %1$d, %2$d\n"</string>
+    <string name="debug_voice_input">"Voice recognition result : %1$d\n"</string>
+    <string name="debug_sms">"SMS receipt number, context : %1$d, %2$d\n"</string>
+    <string name="debug_status_bar">"Statusbar detection: %1$d\n"</string>
+
+    <string name="motion_offset_desc_system">"After adjusting each joint of robot by reference each example about offset setting process in textbook, click the motion offset setting button "</string>
+    <string name="motion_offset_desc_custom">"After adjusting each joiint of robot, click the motion offset set up button"</string>
+    <string name="motion_offset_download">motion offset set up</string>
+
+    <string name="motion_offset_not_support">This example does not support motion offset set up.</string>
+    <string name="motion_offset_download_start">Preparing motion offset set up.\mWait for a minute.</string>
+    <string name="motion_offset_download_ok">Motion offset has been set up.</string>
+    <string name="motion_offset_read_present_position_error">"Can't read current position of each joint.\nClick the motion offset set up button again."</string>
+    <string name="motion_offset_ready_error">"Can't change the controller to motion offset set up ready status.\nClick the motion offset set up button again."</string>
+    <string name="motion_offset_download_error">"Can't set up the motion offset.\nCliak the motion offset set up button again."</string>
+    <string name="motion_offset_download_error_broken_pipe">"Can't set up the motion offset.\nPlease, reconnect the robot.</string>
+    <string name="motion_offset_download_error_invalid_controller">Wrong information of controller.\nReconnect the robot after turn off and on the controller."</string>
+    <string name="motion_offset_download_error_unknown_controller">"Can't known about information of controller.\nClick the motion offset set up button again."</string>
+
+    <string name="update_exist">"Example update notice.\nPress 'OK' to download."</string>
+    <string name="display_menu">"Click the menu button on the top left or drag the left edge of the screen to the right.\nInternet connection is required to download examples."</string>
+
+    <string name="update_product">"Update"</string>
+    <string name="updateing_product">"Updating... Please wait."</string>
+    <string name="turn_on_wifi">"You must be connected to WIFI for updates."</string>
+
+    <string name="demo_mode_only">"Only works in demo mode."</string>
+    <string name="drr_voice_description">"Save at 00:00:00 to reset."</string>
+
+    <!-- 프로젝트 예제 이름 -->
+    <string name="example_01">01 Scorpion</string>
+    <string name="example_02">02 Car</string>
+    <string name="example_03">03 Dog</string>
+    <string name="example_04">04 Windmill</string>
+
+
+    <string name="level_1">Example Robots 1-4</string>
+    <string name="level_custom">User</string>
+
+    <!-- 탐색기 관련 -->
+    <string name="new_file_name">"file's name :"</string>
+    <string name="menu_scan">%1$s folder scan</string>
+    <string name="home_folder1">RoboPlus</string>
+    <string name="home_folder2">Task</string>
+    <string name="media_scan_search">Searching folders and files</string>
+    <string name="media_scan_delete">Changing folders and files</string>
+    <string name="media_scan_update">Registering folders and files.</string>
+    <string name="media_scan_complete">Complete the scanning.</string>
+    <string name="media_scan_error">An error has occured cwhile scanning</string>
+
+    <!-- 공지사항 -->
+    <string name="notice">alarm</string>
+    <string name="notice_context">"
+Please restart the robot before connecting the robot to the app.
+
+If the image is not displayed, initialize the example in the settings.
+
+If the robot does not work, you can download the robot program again via edit -> R + m.Task.
+"	</string>
+
+    <string name="function_drr_face">Face</string>
+    <string name="function_drr_voice">Voice</string>
+    <string name="aar_preparing">Preparing...</string>
+    <string name="aar_save">Save</string>
+    <string name="aar_paused">Paused</string>
+    <string name="aar_recording">Recording</string>
+    <string name="aar_playing">Playing</string>
+
+    <string name="function_robotis">ROBOTIS</string>
+    <string name="function_task">R+ m.Task</string>
+    <string name="function_motion">R+ m.Motion</string>
+    <string name="function_motion_offset">Motion offset</string>
+
+    <string name="function_vision">Vision</string>
+    <string name="function_face_detection">Face Detection</string>
+    <string name="function_color_detection">Color Detection</string>
+    <string name="function_motion_detection">Motion Detection</string>
+    <string name="function_line_detection">Line Detection</string>
+    <string name="function_object_classifier">Object Classifier</string>
+
+    <string name="function_display">Display</string>
+    <string name="function_background">Background</string>
+    <string name="function_foreground">Foreground</string>
+    <string name="function_shape">Shape</string>
+    <string name="function_text">Text</string>
+    <string name="function_number">Number</string>
+
+    <string name="function_multimedia">Multimedia</string>
+    <string name="function_tts">Text-to-Speech</string>
+    <string name="function_voice_recognition">Voice Recognition</string>
+    <string name="function_instrument">Instrument</string>
+    <string name="function_volume">Volume</string>
+    <string name="function_audio_playback">Audio Playback</string>
+    <string name="function_video_playback">Video Playback</string>
+    <string name="function_record_video">Record Video</string>
+    <string name="function_take_picture">Take Picture</string>
+
+    <string name="function_sensor">Sensor</string>
+    <string name="function_shake">Shake</string>
+    <string name="function_gradient">Gradient</string>
+    <string name="function_illumination">Illumination</string>
+    <string name="function_magnetic_field">Magnetic field</string>
+    <string name="function_direction">Direction</string>
+    <string name="function_noise_measurements">Noise measurements</string>
+    <string name="function_touch">Touch</string>
+    <string name="function_gesture">Gesture</string>
+
+    <string name="function_other">Other</string>
+    <string name="function_timer">Timer</string>
+    <string name="function_current_time">Current time</string>
+    <string name="function_vibration">Vibration</string>
+    <string name="function_flash">Flash</string>
+    <string name="function_application">Application</string>
+    <string name="function_send_email">Send email</string>
+    <string name="function_user_data">User data</string>
+
+    <string name="save">Save</string>
+    <string name="rpi_setting">RPi Settings</string>
+    <string name="rpi_internet_setting">RPi internet setting</string>
+    <string name="rpi_camera_setting">RPi camera setting</string>
+    <string name="network_name">Network name</string>
+    <string name="network_pw">Password</string>
+    <string name="network_connect">Connect</string>
+    <string name="rpi_camera_error">Camera not connected.</string>
+    <string name="rpi_camera_ssid_different">Smart phone SSID and RPI SSID are different.</string>
+    <string name="rpi_camera">RPi ( %1$s ) camera</string>
+    <string name="rpi_ssid">SSID ( %1$s )</string>
+    <string name="rpi_camera_refresh">Refresh</string>
+
+    <string name="rpi_version_check">RPi 버전 확인</string>
+    <string name="rpi_version_update">RPi 버전 업데이트</string>
+    <string name="rpi_can_update_check_setting">"RPi 를 업데이트 할 수 있습니다.\n설정에서 확인해주세요."</string>
+    <string name="update_info_yes">YES</string>
+    <string name="update_info_no">NO</string>
+    <string name="update_info_error">"ERROR : "</string>
+    <string name="update_info_img_prg_version">"RPi 이미지 및 프로그램 버전 : "</string>
+    <string name="update_info_ip_status">"IP 할당 유무 : "</string>
+    <string name="update_info_internet_status">"인터넷 연결 상태 : "</string>
+    <string name="update_info_check_internet">"RPi 인터넷 설정을 확인하세요."</string>
+    <string name="update_info_img_version_server">"서버 이미지 버전 : "</string>
+    <string name="update_info_new_image_emanual">"새로운 이미지가 있습니다. 자세한 내용은 http://emanual.robotis.com/ 을 참조해주세요."</string>
+    <string name="update_info_newest">"최신 상태 입니다."</string>
+    <string name="update_info_can_update">"프로그램을 업데이트 할 수 있습니다."</string>
+    <string name="update_info_prg_version_server">"서버 프로그램 버전 : "</string>
+    <string name="update_info_click_to_update">"계속하려면 클릭하세요."</string>
+    <string name="update_info_updating">"업데이트 중입니다."</string>
+    <string name="update_info_update_success">"업데이트 성공"</string>
+    <string name="update_info_rpi_reboot">"제어기의 전원을 껐다가 다시 켜주세요."</string>
+    <string name="update_info_update_failure">"업데이트 실패"</string>
+    <string name="update_info_rpi_cant_check_img_version_server">RPi 가 서버 이미지 버전을 확인할 수 없습니다.</string>
+    <string name="update_info_cant_check_img_prg_version">RPi 의 이미지 및 프로그램 버전을 확인할 수 없습니다.</string>
+    <string name="permission_settings">Permission settings</string>
+    <string name="permission_settings_desc">Please allow all permissions.</string>
+    <string name="permission_ok">Go to settings</string>
+    <string name="permission_cancel">Cancel</string>
+    <string name="permission_cancel_desc">Sorry. Cannot launch app</string>
+    <string name="cannot_use_upper_android_11">It is not supported on Android 11 and above.</string>
+</resources>

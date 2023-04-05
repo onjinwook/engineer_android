@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- <accessibility-service
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/accessibility_service_description"
+    /> -->
+
+<!-- <accessibility-service
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeNotificationStateChanged"
+    android:accessibilityFeedbackType="feedbackSpoken"
+    android:notificationTimeout="100"
+    android:accessibilityFlags="flagDefault"
+    android:canRetrieveWindowContent="true" /> -->
+
+<!-- target 을 4.0 이상으로 맞춰놓고 해야 아래 설정을 사용할 수 있음 -->
+<!-- 아래 설정을 사용하지 않을시 접근성 서비스가 on 되어 있어도 핸드폰 재부팅이나 다시 빌드했을때 접금성을 off -> on 해줘야 함 -->
+    
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/accessibility_service_description"
+    android:packageNames="@null"
+    android:accessibilityEventTypes="typeAllMask"
+    android:accessibilityFlags="flagDefault"
+    android:accessibilityFeedbackType="feedbackAllMask"
+    android:notificationTimeout="100"
+    android:canRetrieveWindowContent="true"
+    android:enabled="true"
+    android:settingsActivity="com.example.android.accessibility.ServiceSettingsActivity"
+/>

@@ -1,0 +1,66 @@
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion 33
+    buildToolsVersion '28.0.3'
+
+    defaultConfig {
+        applicationId "com.robotis.robotisEngineer"
+        minSdkVersion 18
+        targetSdkVersion 33
+        versionCode 107
+        versionName "1.0.7"
+        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+    lintOptions {
+        checkReleaseBuilds false
+    }
+}
+
+repositories {
+    maven {
+        url 'https://download.01.org/crosswalk/releases/crosswalk/android/maven2'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation('com.android.support.test.espresso:espresso-core:2.2.2', {
+        exclude group: 'com.android.support', module: 'support-annotations'
+    })
+    implementation files('libs/ftp4j-1.7.2.jar')
+    implementation files('libs/mail.jar')
+    implementation files('libs/activation.jar')
+    implementation files('libs/juniversalchardet-1.0.3.jar')
+//    implementation 'com.android.support:appcompat-v7:28.0.0' // glide 랑 겹치는 듯
+//    implementation 'com.android.support:design:28.0.0' // glide 랑 겹치는 듯
+//    implementation 'com.android.support:support-v4:28.0.0' // glide 랑 겹치는 듯
+    //noinspection GradleCompatible
+    implementation 'com.android.support:appcompat-v7:28.0.0' // glide 랑 겹치는 듯
+    //noinspection GradleCompatible
+    implementation 'com.android.support:design:28.0.0' // glide 랑 겹치는 듯
+    //noinspection GradleCompatible
+    implementation 'com.android.support:support-v4:28.0.0' // glide 랑 겹치는 듯
+    implementation 'com.android.support.constraint:constraint-layout:1.0.2'
+    //compile 'com.github.javiersantos:MaterialStyledDialogs:2.1'
+    implementation 'junit:junit:4.12'
+//    compile 'org.tensorflow:tensorflow-android:1.2.0' 
+//    implementation 'org.tensorflow:tensorflow-android:1.4.0' // 안드로이드 스튜디오 버전을 업데이트 하면서 버전 변경
+    implementation 'org.tensorflow:tensorflow-android:1.12.0' // 확인 결과 1.4.0 에서 학습한 사용자 pb 파일 로딩시 에러가 발생해서 최근으로 수정 (20190109 현재)
+//    implementation 'org.tensorflow:tensorflow-android:1.13.1'
+    implementation project(path: ':MaterialStyledDialogs')
+    implementation 'com.afollestad.material-dialogs:core:0.9.6.0'
+    implementation 'com.github.bumptech.glide:glide:4.9.0'
+//    annotationProcessor 'com.github.bumptech.glide:compiler:4.9.0'
+    implementation 'ja.burhanrashid52:photoeditor:0.3.3'
+    implementation 'com.kailashdabhi:om-recorder:1.1.0'
+    implementation 'com.cleveroad:audiovisualization:1.0.0'
+
+    implementation 'com.google.android.gms:play-services-vision:11.0.4'
+}

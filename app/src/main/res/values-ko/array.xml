@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="musical_instrument">
+        <item>어쿠스틱 피아노</item>
+        <item>브라이트 피아노</item>
+        <item>전자 그랜드 피아노</item>
+        <item>홍키통크 피아노</item>
+        <item>전자피아노</item>
+        <item>전자피아노 2</item>
+        <item>하프시코드</item>
+        <item>클라비넷</item>
+        <item>첼레스타</item>
+        <item>철금</item>
+        <item>오르골</item>
+        <item>비브라폰</item>
+        <item>마림바</item>
+        <item>실로폰</item>
+        <item>튜뷸러 벨</item>
+        <item>덜시머</item>
+        <item>드로우바 오르간</item>
+        <item>퍼커시브 오르간</item>
+        <item>록 오르간</item>
+        <item>파이프 오르간</item>
+        <item>리드 오르간</item>
+        <item>아코디언</item>
+        <item>하모니카</item>
+        <item>탱고 아코디언</item>
+        <item>어쿠스틱 기타 (나일론 줄)</item>
+        <item>어쿠스틱 기타 (금속 줄)</item>
+        <item>재즈 기타</item>
+        <item>클린 기타</item>
+        <item>뮤트 기타</item>
+        <item>오버드라이브 기타</item>
+        <item>디스토션 기타</item>
+        <item>기타 하모닉스</item>
+        <item>어쿠스틱 베이스</item>
+        <item>핑거 베이스</item>
+        <item>피크 베이스</item>
+        <item>프렛리스 베이스</item>
+        <item>슬랩 베이스 1</item>
+        <item>슬랩 베이스 2</item>
+        <item>신스 베이스 1</item>
+        <item>신스 베이스 2</item>
+        <item>바이올린</item>
+        <item>비올라</item>
+        <item>첼로</item>
+        <item>더블 베이스</item>
+        <item>트레몰로</item>
+        <item>피치카토</item>
+        <item>하프</item>
+        <item>팀파니</item>
+        <item>스트링 앙상블 1</item>
+        <item>스트링 앙상블 2</item>
+        <item>신스 스트링 1</item>
+        <item>신스 스트링 2</item>
+        <item>목소리 \'아~\'</item>
+        <item>목소리 \'오~\'</item>
+        <item>신스 보이스</item>
+        <item>오케스트라 히트</item>
+        <item>트럼펫</item>
+        <item>트럼본</item>
+        <item>튜바</item>
+        <item>뮤트 트럼펫</item>
+        <item>프랑스 호른</item>
+        <item>브라스 섹션</item>
+        <item>신스 브라스 1</item>
+        <item>신스 브라스 2</item>
+        <item>소프라노 색소폰</item>
+        <item>알토 색소폰</item>
+        <item>테너 색소폰</item>
+        <item>바리톤 색소폰</item>
+        <item>오보에</item>
+        <item>영국 호른</item>
+        <item>바순</item>
+        <item>클라리넷</item>
+        <item>피콜로</item>
+        <item>플루트</item>
+        <item>리코더</item>
+        <item>팬 플루트</item>
+        <item>병 부는 소리</item>
+        <item>샤쿠하치</item>
+        <item>휘파람</item>
+        <item>오카리나</item>
+        <item>리드 1 (구형파)</item>
+        <item>리드 2 (톱니파)</item>
+        <item>리드 3 (칼리오페)</item>
+        <item>리드 4 (치프)</item>
+        <item>리드 5 (챠랑)</item>
+        <item>리드 6 (목소리)</item>
+        <item>리드 7 (5도)</item>
+        <item>리드 8 (베이스+리드)</item>
+        <item>패드 1 (뉴에이지)</item>
+        <item>패드 2 (따뜻한)</item>
+        <item>패드 3 (폴리신스)</item>
+        <item>패드 4 (성가대)</item>
+        <item>패드 5 (굽은)</item>
+        <item>패드 6 (메탈)</item>
+        <item>패드 7 (후광)</item>
+        <item>패드 8 (쓸어내림)</item>
+        <item>음향효과 1 (비)</item>
+        <item>음향효과 2 (사운드트랙)</item>
+        <item>음향효과 3 (크리스털)</item>
+        <item>음향효과 4 (분위기)</item>
+        <item>음향효과 5 (밝음)</item>
+        <item>음향효과 6 (고블린)</item>
+        <item>음향효과 7 (에코)</item>
+        <item>음향효과 8 (사이파이)</item>
+        <item>시타르</item>
+        <item>밴조</item>
+        <item>샤미센</item>
+        <item>거문고</item>
+        <item>칼림바</item>
+        <item>백파이프</item>
+        <item>피들</item>
+        <item>샤나이</item>
+        <item>팅클 벨</item>
+        <item>아고고</item>
+        <item>스틸 드럼</item>
+        <item>우드블록</item>
+        <item>타이고(큰북)</item>
+        <item>멜로딕 탐</item>
+        <item>신스 드럼</item>
+        <item>역 심벌즈</item>
+        <item>기타 프렛 노이즈</item>
+        <item>브레스 노이즈</item>
+        <item>해변</item>
+        <item>새소리</item>
+        <item>전화 벨</item>
+        <item>헬리콥터</item>
+        <item>갈채</item>
+        <item>총소리</item>
+    </string-array>
+    
+    <!-- strings.xml 에 있는 기능 명과 같아야 함 -->
+    <!-- 그룹명/기능명/아이템 추가 가능 여부 -->
+    <string-array name="functions">
+        <item>ROBOTIS/R+ m.Task/false</item>
+        <item>ROBOTIS/R+ m.Motion/false</item>
+        <item>ROBOTIS/모션 오프셋/false</item>
+        
+        <item>비전/얼굴 감지/false</item>
+        <item>비전/색상 감지/false</item>
+        <item>비전/움직임 감지/false</item>
+        <item>비전/라인 감지/false</item>
+        <item>비전/객체 분류/false</item>
+        <!--<item>비전/객체 감지/false</item>-->
+        
+        <item>표시/배경/true</item>
+        <item>표시/그림/true</item>
+        <item>표시/도형/false</item>
+        <item>표시/문자/true</item>
+        <item>표시/숫자/false</item>
+        
+        <item>멀티미디어/음성 출력/true</item>
+        <item>멀티미디어/음성 입력/true</item>
+        <item>멀티미디어/악기/false</item>
+        <item>멀티미디어/볼륨/false</item>
+        <item>멀티미디어/오디오 재생/true</item>
+        <item>멀티미디어/동영상 재생/true</item>
+        <item>멀티미디어/동영상 녹화/false</item>
+        <item>멀티미디어/사진 촬영/false</item>
+        
+        <item>센서/흔들림/false</item>
+        <item>센서/기울기/false</item>
+        <item>센서/조도/false</item>
+        <item>센서/자기장/false</item>
+        <item>센서/방향/false</item>
+        <item>센서/소음측정/false</item>
+        <item>센서/터치/false</item>
+        <item>센서/제스처/true</item>
+        
+        <item>기타/SMS 수신/true</item>
+        <item>기타/알림바 이벤트/true</item>
+        <item>기타/타이머/false</item>
+        <item>기타/현재시간/false</item>
+        <item>기타/진동/false</item>
+        <item>기타/플래시/false</item>
+        <item>기타/앱 실행/true</item>
+        <item>기타/메일 발송/false</item>
+        <item>기타/사용자 데이터/true</item>
+    </string-array>
+</resources>

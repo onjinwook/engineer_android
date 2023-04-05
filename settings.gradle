@@ -1,0 +1,3 @@
+include ':app', ':library'
+include ':MaterialStyledDialogs'
+project(':MaterialStyledDialogs').projectDir=new File('library/MaterialStyledDialogs-master/library')//('D:\\Android\\workspace android studio\\MaterialStyledDialogs-master\\library')
