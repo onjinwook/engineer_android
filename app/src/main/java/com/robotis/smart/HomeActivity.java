@@ -26,19 +26,19 @@ import android.os.Environment;
 import android.os.Handler;
 import android.os.Message;
 import android.preference.PreferenceManager;
-import android.support.annotation.NonNull;
-import android.support.design.widget.FloatingActionButton;
-import android.support.design.widget.NavigationView;
-import android.support.design.widget.Snackbar;
-import android.support.v4.app.FragmentManager;
-import android.support.v4.app.FragmentStatePagerAdapter;
-import android.support.v4.view.GravityCompat;
-import android.support.v4.view.ViewPager;
-import android.support.v4.widget.DrawerLayout;
-import android.support.v7.app.ActionBar;
-import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.LinearLayoutCompat;
-import android.support.v7.widget.Toolbar;
+import androidx.annotation.NonNull;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.navigation.NavigationView;
+import com.google.android.material.snackbar.Snackbar;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentStatePagerAdapter;
+import androidx.core.view.GravityCompat;
+import androidx.viewpager.widget.ViewPager;
+import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.LinearLayoutCompat;
+import androidx.appcompat.widget.Toolbar;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.Display;
@@ -614,7 +614,7 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
 							.setAction("OK", null);
 
 					View snackbarView = snackbar.getView();
-					TextView textView = (TextView) snackbarView.findViewById(android.support.design.R.id.snackbar_text);
+					TextView textView = (TextView) snackbarView.findViewById(com.google.android.material.R.id.snackbar_text);
 					textView.setMaxLines(5);  // show multiple line
 
 					snackbar.show();
@@ -894,7 +894,15 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
 				}
 			}
 		};
-		registerReceiver(mBluetoothReceiver, bluetootnFilter);
+
+		// OJW5014_20250902 - 수정
+		// 기존: registerReceiver(mBluetoothReceiver, bluetootnFilter);
+		// 수정:
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+			registerReceiver(mBluetoothReceiver, bluetootnFilter, Context.RECEIVER_NOT_EXPORTED);
+		} else {
+			registerReceiver(mBluetoothReceiver, bluetootnFilter);
+		}
 
 		checkBluetoothStatus();
 	}
@@ -1054,7 +1062,7 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
 		}
 
 		@Override
-		public android.support.v4.app.Fragment getItem(int position) {
+		public androidx.fragment.app.Fragment getItem(int position) {
 			if (position >= mFragmentLevels.size()) {
 				return mFragmentLevelCustom;
 			}

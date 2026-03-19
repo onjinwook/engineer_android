@@ -51,11 +51,11 @@ import android.speech.tts.TextToSpeech;
 import android.speech.tts.TextToSpeech.Engine;
 import android.speech.tts.TextToSpeech.OnInitListener;
 import android.speech.tts.TextToSpeech.OnUtteranceCompletedListener;
-import android.support.annotation.NonNull;
-import android.support.v4.view.MotionEventCompat;
-import android.support.v7.app.ActionBar;
-import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.Toolbar;
+import androidx.annotation.NonNull;
+import androidx.core.view.MotionEventCompat;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.MenuItem;
@@ -566,7 +566,11 @@ public class SmartMaxActivity extends AppCompatActivity implements OnTouchListen
 				}
 			}
 		};
-		registerReceiver(mBluetoothReceiver, bluetootnFilter);
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+			registerReceiver(mBluetoothReceiver, bluetootnFilter, Context.RECEIVER_NOT_EXPORTED);
+		} else {
+			registerReceiver(mBluetoothReceiver, bluetootnFilter);
+		}
 
 		mSensorManager = (SensorManager) getSystemService(SENSOR_SERVICE);
 

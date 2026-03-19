@@ -1,5 +1,6 @@
 package com.robotis.ui.connection;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.bluetooth.BluetoothAdapter;
@@ -8,10 +9,13 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.preference.PreferenceManager;
-import android.support.v4.app.Fragment;
+import androidx.core.app.ActivityCompat;
+import androidx.fragment.app.Fragment;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
@@ -134,6 +138,20 @@ public class FragmentDeviceList extends Fragment implements OnItemClickListener 
 		super();
 	}
 
+	private boolean hasBluetoothConnectPermission() {
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+			return ActivityCompat.checkSelfPermission(mContext, Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED;
+		}
+		return true;
+	}
+
+	private boolean hasBluetoothScanPermission() {
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+			return ActivityCompat.checkSelfPermission(mContext, Manifest.permission.BLUETOOTH_SCAN) == PackageManager.PERMISSION_GRANTED;
+		}
+		return true;
+	}
+
 	@Override
 	public void onAttach(Activity activity) {
 		mContext = activity.getApplicationContext();
@@ -152,7 +170,11 @@ public class FragmentDeviceList extends Fragment implements OnItemClickListener 
 		IntentFilter filter = new IntentFilter(BluetoothDevice.ACTION_FOUND);
 		filter.addAction(BluetoothAdapter.ACTION_DISCOVERY_FINISHED);
 		filter.addAction(BluetoothAdapter.ACTION_DISCOVERY_STARTED);
-		mContext.registerReceiver(mReceiver, filter);
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+			mContext.registerReceiver(mReceiver, filter, Context.RECEIVER_EXPORTED);
+		} else {
+			mContext.registerReceiver(mReceiver, filter);
+		}
 		
 		mHandler = new Handler();
 	}
@@ -174,8 +196,10 @@ public class FragmentDeviceList extends Fragment implements OnItemClickListener 
 	@Override
 	public void onStop() {
 		super.onStop();
-		
-		mBtAdapter.cancelDiscovery();
+
+		if (hasBluetoothScanPermission()) {
+			mBtAdapter.cancelDiscovery();
+		}
 //		mBtAdapter.stopLeScan(mLeScanCallback);
 	}
 
@@ -224,9 +248,11 @@ public class FragmentDeviceList extends Fragment implements OnItemClickListener 
 				if (!BTConnection.isEnableBluetooth()) {
 					startActivity(new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE));
 				} else {
-					mBtAdapter.cancelDiscovery();
+					if (hasBluetoothScanPermission()) {
+						mBtAdapter.cancelDiscovery();
+					}
 //					mBtAdapter.stopLeScan(mLeScanCallback);
-					
+
 					mDeviceAdapter.clear();
 
 					initParedDeviceList();
@@ -264,7 +290,9 @@ public class FragmentDeviceList extends Fragment implements OnItemClickListener 
 	@Override
 	public void onItemClick(AdapterView<?> parent, View view, int position,
                             long id) {
-		mBtAdapter.cancelDiscovery();
+		if (hasBluetoothScanPermission()) {
+			mBtAdapter.cancelDiscovery();
+		}
 //		mBtAdapter.stopLeScan(mLeScanCallback);
 
 //		String info = ((TextView) view).getText().toString();
@@ -343,6 +371,9 @@ public class FragmentDeviceList extends Fragment implements OnItemClickListener 
 		mConnectedDeviceName = PreferenceManager.getDefaultSharedPreferences(mContext).getString(DeviceListActivity.PREF_EXTRA_DEVICE_NAME, null);
 		
 		// Get a set of currently paired devices
+		if (!hasBluetoothConnectPermission()) {
+			return;
+		}
 		Set<BluetoothDevice> pairedDevices = mBtAdapter.getBondedDevices();
 		mBleDeviceList.clear();
 		
@@ -386,6 +417,10 @@ public class FragmentDeviceList extends Fragment implements OnItemClickListener 
 	}
 	
 	private void doDiscovery() {
+        if (!hasBluetoothScanPermission()) {
+            return;
+        }
+
         // If we're already discovering, stop it
         mBtAdapter.cancelDiscovery();
 //        mBtAdapter.stopLeScan(mLeScanCallback);
@@ -404,7 +439,7 @@ public class FragmentDeviceList extends Fragment implements OnItemClickListener 
     			}
     		}, 1000);
         }
-        
+
         // Request discover from BluetoothAdapter
         if (!mBtAdapter.isDiscovering()) {
         	mBtAdapter.startDiscovery();
@@ -420,7 +455,9 @@ public class FragmentDeviceList extends Fragment implements OnItemClickListener 
     }
     
     private void scanLeDevice(final boolean enable) {
-    	mBtAdapter.cancelDiscovery();
+    	if (hasBluetoothScanPermission()) {
+    		mBtAdapter.cancelDiscovery();
+    	}
 //    	mBtAdapter.stopLeScan(mLeScanCallback);
     	
         if (enable) {

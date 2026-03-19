@@ -18,14 +18,15 @@ import android.media.FaceDetector.Face;
 import android.os.Build;
 import android.util.AttributeSet;
 import android.util.Log;
-import android.util.SparseArray;
 import android.view.Surface;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Toast;
 
-import com.google.android.gms.vision.Frame;
-import com.google.android.gms.vision.text.TextRecognizer;
+import com.google.android.gms.tasks.Tasks;
+import com.google.mlkit.vision.common.InputImage;
+import com.google.mlkit.vision.face.FaceDetection;
+import com.google.mlkit.vision.face.FaceDetectorOptions;
 import com.robotis.smart.db.ControlTable;
 import com.robotis.smart.util.Classifier;
 import com.robotis.smart.util.TensorFlowImageClassifier;
@@ -118,7 +119,7 @@ public class CameraDataView extends View {
 	public static float mFaceWidth;
 	public static float mFaceHeight;
 
-	private static com.google.android.gms.vision.face.FaceDetector mFaceDetectorNew;
+	private static com.google.mlkit.vision.face.FaceDetector mFaceDetectorNew;
 	public static int mFaceDirection = 0;
 	public static int mFaceLeftEyeOpen = 0;
 	public static int mFaceRightEyeOpen = 0;
@@ -930,51 +931,57 @@ public class CameraDataView extends View {
 //		}
 
 		if (mFaceDetectorNew == null) {
-			mFaceDetectorNew = new com.google.android.gms.vision.face.FaceDetector.Builder(mContext)
-					.setTrackingEnabled(false)
-					.setClassificationType(com.google.android.gms.vision.face.FaceDetector.ALL_CLASSIFICATIONS)
+			FaceDetectorOptions options = new FaceDetectorOptions.Builder()
+					.setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_FAST)
+					.setClassificationMode(FaceDetectorOptions.CLASSIFICATION_MODE_ALL)
 					.build();
+			mFaceDetectorNew = FaceDetection.getClient(options);
 		}
-		// Build the frame
-		Frame frame = new Frame.Builder().setBitmap(bitmap).build();
-		// Detect the faces
-		SparseArray<com.google.android.gms.vision.face.Face> faces = mFaceDetectorNew.detect(frame);
-		if (faces.size() > 0) {
-			mNumberOfObj = 1;
 
-			com.google.android.gms.vision.face.Face face = faces.valueAt(0);
-//			Log.i("ROBOTIS", "### FACE : " + face.getIsSmilingProbability() + " / " + face.getIsLeftEyeOpenProbability() + " / " + face.getIsRightEyeOpenProbability() + " / " + face.getEulerY() + " / " + face.getEulerZ());
-			mObjMidPoint.x = (face.getPosition().x + (face.getWidth() / 2)) * ((float) mWidth / bitmap.getWidth());
-			mObjMidPoint.y = (face.getPosition().y + (face.getHeight() / 2.5f)) * ((float) mHeight / bitmap.getHeight());
-			mFaceWidth = face.getWidth() * ((float) mWidth / bitmap.getWidth());
-			mFaceHeight = face.getHeight() * ((float) mHeight / bitmap.getHeight());
-			mEyesDistance = face.getWidth() * ((float) mWidth / bitmap.getWidth()) / 2;
-			mDetectedArea = getAreaFromPoint(mObjMidPoint, mWidth, mHeight);
+		// ML Kit face detection
+		InputImage image = InputImage.fromBitmap(bitmap, 0);
+		try {
+			java.util.List<com.google.mlkit.vision.face.Face> faces = Tasks.await(mFaceDetectorNew.process(image));
+			if (faces.size() > 0) {
+				mNumberOfObj = 1;
 
-			mFaceDirection = (int) face.getEulerY() * 2 / 10 + 10;
-			if (mFaceDirection < 1) {
-				mFaceDirection = 1;
-			} else if (mFaceDirection > 19) {
-				mFaceDirection = 19;
+				com.google.mlkit.vision.face.Face face = faces.get(0);
+				android.graphics.Rect bounds = face.getBoundingBox();
+				mObjMidPoint.x = bounds.centerX() * ((float) mWidth / bitmap.getWidth());
+				mObjMidPoint.y = (bounds.centerY() - bounds.height() * 0.1f) * ((float) mHeight / bitmap.getHeight());
+				mFaceWidth = bounds.width() * ((float) mWidth / bitmap.getWidth());
+				mFaceHeight = bounds.height() * ((float) mHeight / bitmap.getHeight());
+				mEyesDistance = bounds.width() * ((float) mWidth / bitmap.getWidth()) / 2;
+				mDetectedArea = getAreaFromPoint(mObjMidPoint, mWidth, mHeight);
+
+				mFaceDirection = (int) face.getHeadEulerAngleY() * 2 / 10 + 10;
+				if (mFaceDirection < 1) {
+					mFaceDirection = 1;
+				} else if (mFaceDirection > 19) {
+					mFaceDirection = 19;
+				}
+
+				Float leftEyeProb = face.getLeftEyeOpenProbability();
+				Float rightEyeProb = face.getRightEyeOpenProbability();
+				Float smileProb = face.getSmilingProbability();
+				mFaceLeftEyeOpen = (leftEyeProb != null) ? (int) (leftEyeProb * 10) : 0;
+				mFaceRightEyeOpen = (rightEyeProb != null) ? (int) (rightEyeProb * 10) : 0;
+				mFaceSmile = (smileProb != null) ? (int) (smileProb * 10) : 0;
+			} else {
+				mNumberOfObj = 0;
+
+				mObjMidPoint.set(-1, -1);
+				mDetectedArea = 0;
+				mEyesDistance = 0;
+
+				mFaceDirection = 0;
+				mFaceLeftEyeOpen = 0;
+				mFaceRightEyeOpen = 0;
+				mFaceSmile = 0;
 			}
-
-			mFaceLeftEyeOpen = (int) (face.getIsLeftEyeOpenProbability() * 10);
-			mFaceRightEyeOpen = (int) (face.getIsRightEyeOpenProbability() * 10);
-			mFaceSmile = (int) (face.getIsSmilingProbability() * 10);
-		} else {
-			mNumberOfObj = 0;
-
-			mObjMidPoint.set(-1, -1);
-			mDetectedArea = 0;
-			mEyesDistance = 0;
-
-			mFaceDirection = 0;
-			mFaceLeftEyeOpen = 0;
-			mFaceRightEyeOpen = 0;
-			mFaceSmile = 0;
+		} catch (Exception e) {
+			Log.e("ROBOTIS", "Face detection failed", e);
 		}
-
-		TextRecognizer textRecognizer = new TextRecognizer.Builder(mContext).build();
 	}
 
 	private void runFunctionFaceDetectDebugView(Canvas canvas)

@@ -12,8 +12,8 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
-import android.support.annotation.NonNull;
-import android.support.v7.app.AppCompatActivity;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
 import android.util.Log;
 import android.widget.ImageView;
 import android.widget.Toast;
@@ -83,6 +83,8 @@ public class MainActivity extends AppCompatActivity {
 //    private static final String PERMISSION_BLUETOOTH_CONNECT = Manifest.permission.BLUETOOTH_CONNECT;
 
     private boolean hasPermission() {
+        // OJW5014_20250902 - 삭제
+        /*
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             boolean permissionCheckResult = checkSelfPermission(PERMISSION_CAMERA) == PackageManager.PERMISSION_GRANTED &&
                     checkSelfPermission(PERMISSION_WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED &&
@@ -109,9 +111,45 @@ public class MainActivity extends AppCompatActivity {
         } else {
             return true;
         }
+        */
+        // OJW5014_20250902 - 대체
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            boolean permissionCheckResult = checkSelfPermission(PERMISSION_CAMERA) == PackageManager.PERMISSION_GRANTED &&
+                    checkSelfPermission(PERMISSION_RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED &&
+                    checkSelfPermission(PERMISSION_ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED &&
+                    checkSelfPermission(PERMISSION_ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED &&
+                    checkSelfPermission(PERMISSION_READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED;
+
+            // Android 13 (API 33) 이상에서는 미디어 권한 확인
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                permissionCheckResult = permissionCheckResult &&
+                        checkSelfPermission(Manifest.permission.READ_MEDIA_IMAGES) == PackageManager.PERMISSION_GRANTED &&
+                        checkSelfPermission(Manifest.permission.READ_MEDIA_AUDIO) == PackageManager.PERMISSION_GRANTED &&
+                        checkSelfPermission(Manifest.permission.READ_MEDIA_VIDEO) == PackageManager.PERMISSION_GRANTED &&
+                        checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+            } else {
+                // Android 13 미만에서는 기존 스토리지 권한 확인
+                permissionCheckResult = permissionCheckResult &&
+                        checkSelfPermission(PERMISSION_WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED &&
+                        checkSelfPermission(PERMISSION_READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
+            }
+
+            // Android 12 (API 31) 이상에서는 새로운 Bluetooth 권한 확인
+            if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                permissionCheckResult = permissionCheckResult &&
+                        checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED &&
+                        checkSelfPermission(Manifest.permission.BLUETOOTH_SCAN) == PackageManager.PERMISSION_GRANTED;
+            }
+
+            return permissionCheckResult;
+        } else {
+            return true;
+        }
     }
 
     private void requestPermission() {
+        // OJW5014_20250902 - 삭제
+        /*
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             ArrayList<String> permissionList = new ArrayList<String>() {
                 {
@@ -161,6 +199,47 @@ public class MainActivity extends AppCompatActivity {
 //                    PERMISSION_CHANGE_WIFI_STATE
 //            }, PERMISSIONS_REQUEST);
         }
+        */
+
+        // OJW5014_20250902 - 대체
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            // dangerous permission만 요청 (normal permission은 자동 부여됨)
+            ArrayList<String> permissionList = new ArrayList<String>() {
+                {
+                    add(PERMISSION_CAMERA);
+                    add(PERMISSION_RECORD_AUDIO);
+                    add(PERMISSION_ACCESS_COARSE_LOCATION);
+                    add(PERMISSION_ACCESS_FINE_LOCATION);
+                    add(PERMISSION_READ_PHONE_STATE);
+                }
+            };
+
+            // Android 13 (API 33) 이상에서는 새로운 미디어 권한과 알림 권한 사용
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                permissionList.add(Manifest.permission.READ_MEDIA_IMAGES);
+                permissionList.add(Manifest.permission.READ_MEDIA_AUDIO);
+                permissionList.add(Manifest.permission.READ_MEDIA_VIDEO);
+                permissionList.add(Manifest.permission.POST_NOTIFICATIONS);
+            } else {
+                // Android 13 미만에서는 기존 스토리지 권한 사용
+                permissionList.add(PERMISSION_WRITE_EXTERNAL_STORAGE);
+                permissionList.add(PERMISSION_READ_EXTERNAL_STORAGE);
+            }
+
+            // Android 12 (API 31) 이상에서는 새로운 Bluetooth 권한 추가
+            if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                permissionList.add(Manifest.permission.BLUETOOTH_CONNECT);
+                permissionList.add(Manifest.permission.BLUETOOTH_SCAN);
+            }
+
+            String[] permissionArray = new String[permissionList.size()];
+            int size = 0;
+            for(String tmp:permissionList) {
+                permissionArray[size++] = tmp;
+            }
+
+            requestPermissions(permissionArray, PERMISSIONS_REQUEST);
+        }
     }
 
     private void requestBtPermissionForAboveS() {
@@ -177,8 +256,9 @@ public class MainActivity extends AppCompatActivity {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
 
         if (hasPermission()) {
-            Intent intent = new Intent(getApplicationContext(), HomeActivity.class);
+            Intent intent = new Intent(getApplicationContext(), SplashActivity.class);
             startActivity(intent);
+            finish();
         } else {
             AlertDialog.Builder localBuilder = new AlertDialog.Builder(this);
 

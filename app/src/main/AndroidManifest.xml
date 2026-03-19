@@ -1,20 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.robotis.smart">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.CAMERA" />
-    <uses-permission android:name="android.permission.BLUETOOTH" />
-    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
-    <!--<uses-permission android:name="android.permission.RECEIVE_SMS" />-->
-    <!--<uses-permission android:name="android.permission.READ_SMS" />-->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.VIBRATE" />
-    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="com.android.vending.CHECK_LICENSE" />
@@ -22,9 +16,23 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
-    <uses-permission android:name="android.permission.BLUETOOTH"/>
-    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"/>
+
+    <!-- Android 12 미만용 레거시 Bluetooth 권한 -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+
+    <!-- Android 12 (API 31) 이상 Bluetooth 권한 -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
+
+    <!-- Android 13+ 미디어 권한 -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+
+    <!-- Android 13+ 알림 권한 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
 
     <uses-feature
         android:name="android.hardware.camera"
@@ -49,7 +57,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <provider
-            android:name="android.support.v4.content.FileProvider"
+            android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true" >
@@ -87,7 +95,7 @@
             android:theme="@style/AppTheme.NoActionBar" />-->
         <activity
             android:name=".SmartActivity"
-            android:configChanges="orientation|screenSize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:label="@string/app_name"
             android:launchMode="singleTop"
             android:exported="true"
@@ -98,7 +106,7 @@
         </activity>
         <activity
             android:name=".SmartMaxActivity"
-            android:configChanges="orientation|screenSize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:label="@string/app_name"
             android:launchMode="singleTop"
             android:exported="true"
@@ -201,7 +209,7 @@
             android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
         <activity
             android:name=".FlashActivity"
-            android:configChanges="orientation"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:label="@string/flash"
             android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
         <activity
@@ -228,24 +236,23 @@
             android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
         <activity
             android:name=".PreViewActivity"
-            android:configChanges="orientation"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:label="@string/preview"
             android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
         <activity
             android:name=".RPiSettingActivity"
-            android:configChanges="orientation"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:windowSoftInputMode="stateAlwaysHidden"
             android:label="@string/rpi_setting"
             android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
         <activity
             android:name=".DrrFaceActivity"
-            android:configChanges="orientation"
-            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:label="@string/function_drr_face"
             android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
         <activity
             android:name="com.robotis.audioRecorder.AudioRecorderActivity"
-            android:configChanges="orientation|screenSize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:label="@string/function_drr_voice"
             android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
         <activity
@@ -291,7 +298,7 @@
             android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
         <activity
             android:name=".GestureListActivity"
-            android:configChanges="orientation"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:label="@string/gesture"
             android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
         <activity
@@ -308,12 +315,12 @@
             android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart" />
         <activity
             android:name=".SettingActivity"
-            android:configChanges="orientation"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:label="@string/setting"
             android:theme="@style/AppTheme.PageIndicatorSmart" />
         <activity
             android:name=".SettingMaxActivity"
-            android:configChanges="orientation"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:label="@string/setting"
             android:theme="@style/AppTheme.NoActionBar.PageIndicatorSmart.Black" />
         <activity

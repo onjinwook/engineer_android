@@ -48,7 +48,11 @@ public class StatusbarListActivity extends TextListActivity {
 				((TextViewAdapter) mListView.getAdapter()).notifyDataSetChanged();
 			}
 		};
-		registerReceiver(mStatusbarReceiver, filter);
+		if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+			registerReceiver(mStatusbarReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
+		} else {
+			registerReceiver(mStatusbarReceiver, filter);
+		}
 		
 //		TextView accessibility = (TextView) findViewById(R.id.accessibility);
 //		accessibility.setVisibility(View.VISIBLE);

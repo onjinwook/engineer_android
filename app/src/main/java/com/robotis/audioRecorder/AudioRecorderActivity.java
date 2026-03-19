@@ -5,15 +5,17 @@ import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.media.MediaPlayer;
+import android.media.MediaRecorder;
 import android.media.PlaybackParams;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
-import android.support.annotation.NonNull;
-import android.support.design.widget.Snackbar;
-import android.support.v4.content.ContextCompat;
-import android.support.v7.app.ActionBar;
-import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.Toolbar;
+import androidx.annotation.NonNull;
+import com.google.android.material.snackbar.Snackbar;
+import androidx.core.content.ContextCompat;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -43,13 +45,17 @@ import java.io.IOException;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import omrecorder.AudioChunk;
-import omrecorder.OmRecorder;
-import omrecorder.PullTransport;
-import omrecorder.Recorder;
-
+/* OJW5014_20250901
+//import omrecorder.AudioChunk;
+//import omrecorder.OmRecorder;
+//import omrecorder.PullTransport;
+//import omrecorder.Recorder;
+//
+//public class AudioRecorderActivity extends AppCompatActivity
+//        implements PullTransport.OnAudioChunkPulledListener, MediaPlayer.OnCompletionListener {
+*/
 public class AudioRecorderActivity extends AppCompatActivity
-        implements PullTransport.OnAudioChunkPulledListener, MediaPlayer.OnCompletionListener {
+        implements MediaPlayer.OnCompletionListener {
 
     private String filePathTemp;
     private String filePathOriginal;
@@ -62,14 +68,18 @@ public class AudioRecorderActivity extends AppCompatActivity
     private boolean previewUi;
 
     private MediaPlayer player;
-    private Recorder recorder;
+    private MediaRecorder recorder; // OJW5014_20250901
 //    private VisualizerHandler visualizerHandler;
+
+    private Handler amplitudeHandler; // OJW5014_20250901
+    private Runnable amplitudeRunnable; // OJW5014_20250901
 
     private Timer timer;
 //    private MenuItem saveMenuItem;
     private int recorderSecondsElapsed;
     private int playerSecondsElapsed;
     private boolean isRecording;
+    private boolean isPaused; // OJW5014_20250901
 
     private RelativeLayout contentLayout;
 //    private GLAudioVisualizationView visualizerView;
@@ -238,6 +248,30 @@ public class AudioRecorderActivity extends AppCompatActivity
         if (filePathOriginal.indexOf(VOICE_FILE_DRR) < 0) {
             ((TextView) findViewById(R.id.drr_voice_desc)).setVisibility(View.INVISIBLE);
         }
+
+
+        /////////////////////////////////////////////////////////////
+        // OJW5014_20250901 - 추가
+        /////////////////////////////////////////////////////////////
+        // Initialize amplitude handler
+        amplitudeHandler = new Handler();
+        amplitudeRunnable = new Runnable() {
+            @Override
+            public void run() {
+                if (isRecording && recorder != null) {
+                    try {
+                        int amplitude = recorder.getMaxAmplitude();
+                        onAmplitudeReceived(amplitude);
+                        amplitudeHandler.postDelayed(this, 100); // Update every 100ms
+                    } catch (Exception e) {
+                        Log.e("AudioRecorder", "Error getting amplitude: " + e.getMessage());
+                    }
+                }
+            }
+        };
+        /////////////////////////////////////////////////////////////
+        /////////////////////////////////////////////////////////////
+
     }
 
     @Override
@@ -324,7 +358,19 @@ public class AudioRecorderActivity extends AppCompatActivity
 
         if (recorder != null) {
             // TODO 레코더를 널해야 할 듯.
+
+            releaseRecorder(); // OJW5014_20250901
         }
+
+
+        /////////////////////////////////////////////////////////////
+        // OJW5014_20250901 - 추가
+        /////////////////////////////////////////////////////////////
+        if (amplitudeHandler != null) {
+            amplitudeHandler.removeCallbacks(amplitudeRunnable);
+        }
+        /////////////////////////////////////////////////////////////
+        /////////////////////////////////////////////////////////////
 
         super.onDestroy();
     }
@@ -364,11 +410,29 @@ public class AudioRecorderActivity extends AppCompatActivity
         return super.onOptionsItemSelected(item);
     }
 
+
+
+    /////////////////////////////////////////////////////////////
+    // OJW5014_20250901 - 추가
+    /////////////////////////////////////////////////////////////
+    private void onAmplitudeReceived(int amplitude) {
+        // This replaces the onAudioChunkPulled method
+        float normalizedAmplitude = isRecording ? (float) amplitude / 32768.0f : 0f;
+        // You can use this amplitude for visualization or other purposes
+        // For example: animateVoice(normalizedAmplitude);
+    }
+    /////////////////////////////////////////////////////////////
+        // OJW5014_20250901 - 삭제
+    /////////////////////////////////////////////////////////////
+    /*
     @Override
     public void onAudioChunkPulled(AudioChunk audioChunk) {
         float amplitude = isRecording ? (float) audioChunk.maxAmplitude() : 0f;
 //        visualizerHandler.onDataReceived(amplitude);
     }
+     */
+    /////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////
 
     @Override
     public void onCompletion(MediaPlayer mediaPlayer) {
@@ -431,6 +495,7 @@ public class AudioRecorderActivity extends AppCompatActivity
         timerView.setText("00:00:00");
         recorderSecondsElapsed = 0;
         playerSecondsElapsed = 0;
+        isPaused = false;
     }
 
     private void resumeRecording() {
@@ -449,28 +514,151 @@ public class AudioRecorderActivity extends AppCompatActivity
 
         if(recorder == null) {
             timerView.setText("00:00:00");
-
-            try {
-                recorder = OmRecorder.wav(
-                        new PullTransport.Default(Util.getMic(source, channel, sampleRate), AudioRecorderActivity.this),
-                        new File(filePathTemp));
-            } catch (Exception e) {
-                Toast.makeText(getApplicationContext(), "1xx " + filePathTemp, Toast.LENGTH_LONG).show();
-            }
+            //////////////////////////////////////
+            setupRecorder(); // OJW5014_20250901 - 추가
+            //////////////////////////////////////
+            // OJW5014_20250901 - 삭제
+//            try {
+//                recorder = OmRecorder.wav(
+//                        new PullTransport.Default(Util.getMic(source, channel, sampleRate), AudioRecorderActivity.this),
+//                        new File(filePathTemp));
+//            } catch (Exception e) {
+//                Toast.makeText(getApplicationContext(), "1xx " + filePathTemp, Toast.LENGTH_LONG).show();
+//            }
+            //////////////////////////////////////
         }
 
+        //////////////////////////////////////
+        // OJW5014_20250901 - 추가
         try {
-            recorder.resumeRecording();
+            if (isPaused && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                recorder.resume();
+            } else {
+                recorder.start();
+            }
+
+            // Start amplitude monitoring
+            Handler amplitudeHandler = null;
+            amplitudeHandler.post(amplitudeRunnable);
+
         } catch (Exception e) {
             e.printStackTrace();
+            Toast.makeText(getApplicationContext(), "Recording failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
         }
+        //////////////////////////////////////
+        // OJW5014_20250901 - 삭제        
+//        try {
+//            recorder.resumeRecording();
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
+        //////////////////////////////////////
         Log.i("ROBOTIS", "### resumeRecording : " + filePathTemp);
 
         startTimer();
     }
 
+    /////////////////////////////////////////////////////////////
+    // OJW5014_20250901 - 추가
+    /////////////////////////////////////////////////////////////
+    private void releaseRecorder() {
+        if (recorder != null) {
+            try {
+                recorder.release();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            recorder = null;
+        }
+    }
+
+    private void setupRecorder() {
+        try {
+            recorder = new MediaRecorder();
+
+            // Set audio source based on the source parameter
+            int audioSource = getMediaRecorderAudioSource(source);
+            recorder.setAudioSource(audioSource);
+
+            // Set output format - using 3GP for compatibility
+            recorder.setOutputFormat(MediaRecorder.OutputFormat.THREE_GPP);
+
+            // Set audio encoder
+            recorder.setAudioEncoder(MediaRecorder.AudioEncoder.AMR_NB);
+
+            // Set audio sampling rate if supported
+            if (sampleRate != null) {
+                recorder.setAudioSamplingRate(getSampleRateValue(sampleRate));
+            }
+
+            // Set audio channels if supported
+            if (channel != null) {
+                recorder.setAudioChannels(getChannelValue(channel));
+            }
+
+            recorder.setOutputFile(filePathTemp);
+            recorder.prepare();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            Toast.makeText(getApplicationContext(), "Setup failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private int getMediaRecorderAudioSource(AudioSource source) {
+        if (source == null) return MediaRecorder.AudioSource.MIC;
+
+        // You'll need to map your AudioSource enum to MediaRecorder constants
+        // This is a basic mapping - adjust according to your AudioSource enum
+        switch (source.toString()) {
+            case "MIC":
+                return MediaRecorder.AudioSource.MIC;
+            case "VOICE_RECOGNITION":
+                return MediaRecorder.AudioSource.VOICE_RECOGNITION;
+            case "CAMCORDER":
+                return MediaRecorder.AudioSource.CAMCORDER;
+            default:
+                return MediaRecorder.AudioSource.MIC;
+        }
+    }
+
+    private int getSampleRateValue(AudioSampleRate sampleRate) {
+        if (sampleRate == null) return 44100;
+
+        // Map your AudioSampleRate enum to actual values
+        // This is a basic mapping - adjust according to your enum
+        switch (sampleRate.toString()) {
+            case "SAMPLE_RATE_8000":
+                return 8000;
+            case "SAMPLE_RATE_16000":
+                return 16000;
+            case "SAMPLE_RATE_22050":
+                return 22050;
+            case "SAMPLE_RATE_44100":
+                return 44100;
+            default:
+                return 44100;
+        }
+    }
+
+    private int getChannelValue(AudioChannel channel) {
+        if (channel == null) return 1;
+
+        // Map your AudioChannel enum to actual values
+        switch (channel.toString()) {
+            case "MONO":
+                return 1;
+            case "STEREO":
+                return 2;
+            default:
+                return 1;
+        }
+    }
+    /////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////
     private void pauseRecording() {
         isRecording = false;
+        isPaused = true; // OJW5014_20250901
 //        if(!isFinishing()) {
 //            if (saveMenuItem != null && !previewUi)
 //                saveMenuItem.setVisible(true);
@@ -489,9 +677,35 @@ public class AudioRecorderActivity extends AppCompatActivity
 //            visualizerHandler.stop();
 //        }
 
+        /////////////////////////////////////////////////
+        // OJW5014_20250901 - 추가
+        /////////////////////////////////////////////////
+        if (recorder != null) {
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                    recorder.pause();
+                } else {
+                    // For older versions, we need to stop and recreate
+                    recorder.stop();
+                    recorder.reset();
+                    recorder.release();
+                    recorder = null;
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
+        // Stop amplitude monitoring
+        amplitudeHandler.removeCallbacks(amplitudeRunnable);
+        /////////////////////////////////////////////////
+        /* // OJW5014_20250901 - 삭제
         if (recorder != null) {
             recorder.pauseRecording();
         }
+        */
+        /////////////////////////////////////////////////
+        /////////////////////////////////////////////////
 
         stopTimer();
     }
@@ -504,6 +718,51 @@ public class AudioRecorderActivity extends AppCompatActivity
 //        }
 
         recorderSecondsElapsed = 0;
+
+        /////////////////////////////////////////////////
+        // OJW5014_20250901 - 추가
+        /////////////////////////////////////////////////
+        isRecording = false;
+        isPaused = false;
+
+        if (recorder != null) {
+            try {
+                recorder.stop();
+                recorder.reset();
+                Log.i("ROBOTIS", "### recorder.stop();");
+            } catch (Exception e) {
+                e.printStackTrace();
+            } finally {
+                releaseRecorder();
+            }
+        }
+
+        // Stop amplitude monitoring
+        amplitudeHandler.removeCallbacks(amplitudeRunnable);
+
+        if (doSave) {
+            copyFile(filePathTemp, filePathOriginal);
+            if ("00:00:00".equalsIgnoreCase(timerView.getText().toString())) {
+                if (filePathOriginal != null) {
+                    new File(filePathOriginal).delete();
+                }
+
+                if (filePathTemp != null) {
+                    new File(filePathTemp).delete();
+                }
+                setResult(RESULT_CANCELED);
+            } else {
+                Bundle extras = new Bundle();
+                extras.putString("path", filePathOriginal);
+                setResult(RESULT_OK, new Intent().putExtras(extras));
+            }
+        }
+        /////////////////////////////////////////////////
+        // OJW5014_20250901 - 삭제
+        /*
+        isRecording = false;
+        isPaused = false; // OJW5014_20250901
+
         if (recorder != null) {
             recorder.stopRecording();
             Log.i("ROBOTIS", "### recorder.stopRecording();");
@@ -529,6 +788,9 @@ public class AudioRecorderActivity extends AppCompatActivity
 
 //            finish();
         }
+         */
+        /////////////////////////////////////////////////
+        /////////////////////////////////////////////////
 
         stopTimer();
     }
@@ -585,7 +847,7 @@ public class AudioRecorderActivity extends AppCompatActivity
                 player.setDataSource(filePathTemp);
                 player.prepare();
 
-                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                     PlaybackParams params = new PlaybackParams();
                     float pitch = getValueForDisplay(seekBarPitch.getProgress());
                     float speed = getValueForDisplay(seekBarSpeed.getProgress());
@@ -599,6 +861,7 @@ public class AudioRecorderActivity extends AppCompatActivity
                     Log.i("ROBOTIS", "### pitch, speed : " + pitch + " / " + speed + " / " + seekBarPitch.getProgress() + " / " + seekBarSpeed.getProgress());
                 }
 
+                player.setOnCompletionListener(this); // OJW5014_20250901
                 player.start();
             }
 
@@ -636,7 +899,11 @@ public class AudioRecorderActivity extends AppCompatActivity
             try {
                 player.stop();
                 player.reset();
-            } catch (Exception e){ }
+                player.release();
+                player = null;
+            } catch (Exception e){
+                e.printStackTrace();
+            }
         }
 
         stopTimer();
@@ -685,7 +952,9 @@ public class AudioRecorderActivity extends AppCompatActivity
                     Log.i("ROBOTIS", "### aar_ic_play !isPlaying()");
                     playView.setImageResource(R.drawable.aar_ic_play);
                     statusView.setText("");
-                    timer.cancel();
+                    if (timer != null) {
+                        timer.cancel();
+                    }
                 }
             }
         });

@@ -9,14 +9,14 @@ import android.content.IntentFilter;
 import android.graphics.Color;
 import android.graphics.Point;
 import android.os.Bundle;
-import android.support.annotation.NonNull;
-import android.support.v4.app.Fragment;
-import android.support.v4.app.FragmentManager;
-import android.support.v4.app.FragmentPagerAdapter;
-import android.support.v4.view.ViewPager;
-import android.support.v7.app.ActionBar;
-import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.Toolbar;
+import androidx.annotation.NonNull;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentPagerAdapter;
+import androidx.viewpager.widget.ViewPager;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import android.telephony.SmsMessage;
 import android.text.InputType;
 import android.view.LayoutInflater;
@@ -155,8 +155,13 @@ public class SmsListActivity extends AppCompatActivity {
 		filter2.addDataScheme("sms");
 		filter2.addDataAuthority("localhost", null);
 
-		registerReceiver(mSmsReceiver, filter1);
-		registerReceiver(mSmsReceiver, filter2);
+		if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+			registerReceiver(mSmsReceiver, filter1, Context.RECEIVER_NOT_EXPORTED);
+			registerReceiver(mSmsReceiver, filter2, Context.RECEIVER_NOT_EXPORTED);
+		} else {
+			registerReceiver(mSmsReceiver, filter1);
+			registerReceiver(mSmsReceiver, filter2);
+		}
 	}
 
 	private Menu mMenu;

@@ -1,12 +1,12 @@
 apply plugin: 'com.android.library'
 
 android {
-    compileSdkVersion 31
-    buildToolsVersion '28.0.3'
+    namespace "com.github.javiersantos.materialstyleddialogs"
+    compileSdkVersion 35
 
     defaultConfig {
-        minSdkVersion 11
-        targetSdkVersion 31
+        minSdkVersion 21
+        targetSdkVersion 35
         versionCode 1
         versionName "2.1"
     }

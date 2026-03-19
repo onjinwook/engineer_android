@@ -2,12 +2,15 @@
 
 buildscript {
     repositories {
-        jcenter()
+        //jcenter()
         google()
+        mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:3.5.2'
-
+        classpath 'com.android.tools.build:gradle:8.4.0'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.20" // 또는 프로젝트에 맞는 버전
+//        classpath 'com.android.tools.build:gradle:7.4.2'
+//        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.8.0" // 또는 프로젝트에 맞는 버전
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
     }
@@ -15,11 +18,16 @@ buildscript {
 
 allprojects {
     repositories {
-        jcenter()
+        google()
+        mavenCentral()
         maven {
             url "https://jitpack.io"
         }
-        google()
+        // TensorFlow, audiovisualization 등 jcenter 전용 라이브러리용 (읽기 전용)
+        jcenter()
+//        maven { url 'https://download.01.org/crosswalk/releases/crosswalk/android/maven2' }
+        // om-recorder 1.1.5가 있는 저장소
+//        maven { url 'https://repo.spring.io/libs-milestone' }
     }
 }
 

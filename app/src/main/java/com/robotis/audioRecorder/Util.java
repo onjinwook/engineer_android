@@ -1,7 +1,9 @@
 package com.robotis.audioRecorder;
 
 import android.graphics.Color;
-import android.media.AudioFormat;
+
+// import android.media.AudioFormat; // OJW5014_20250901 - 제거
+
 import android.os.Handler;
 
 import com.robotis.audioRecorder.model.AudioChannel;
@@ -19,6 +21,11 @@ public class Util {
         HANDLER.postDelayed(callback, millis);
     }
 
+    /////////////////////////////////////////////////
+    // OJW5014_20250901 - 삭제
+    /////////////////////////////////////////////////
+    /*
+    // OJW5014_20250901 - 삭제
     public static omrecorder.AudioSource getMic(AudioSource source,
                                                 AudioChannel channel,
                                                 AudioSampleRate sampleRate) {
@@ -28,6 +35,9 @@ public class Util {
                 channel.getChannel(),
                 sampleRate.getSampleRate());
     }
+    */
+    /////////////////////////////////////////////////
+    /////////////////////////////////////////////////
 
     public static boolean isBrightColor(int color) {
         if(android.R.color.transparent == color) {

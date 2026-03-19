@@ -5,6 +5,7 @@ import android.annotation.SuppressLint;
 import android.app.ProgressDialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.pm.ActivityInfo;
 import android.content.res.Configuration;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
@@ -16,17 +17,18 @@ import android.graphics.Rect;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.preference.PreferenceManager;
 import android.provider.MediaStore;
-import android.support.annotation.NonNull;
-import android.support.design.widget.Snackbar;
-import android.support.v4.app.ActivityCompat;
-import android.support.v4.content.ContextCompat;
-import android.support.v7.app.ActionBar;
-import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.Toolbar;
+import androidx.annotation.NonNull;
+import com.google.android.material.snackbar.Snackbar;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -73,6 +75,11 @@ public class DrrFaceActivity extends AppCompatActivity implements OnPhotoEditorL
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
+
+		// Android 16(API 36) 미만에서만 방향 고정 (Android 16+에서는 대형 화면 기기에서 무시됨)
+		if (Build.VERSION.SDK_INT < 36) {
+			setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+		}
 
 		setContentView(R.layout.drr_face);
 
@@ -323,11 +330,21 @@ public class DrrFaceActivity extends AppCompatActivity implements OnPhotoEditorL
 		Window window = getWindow();
 	    window.getDecorView().getWindowVisibleDisplayFrame(rect);
 
-		Point size = new Point();
-		getWindowManager().getDefaultDisplay().getSize(size);
-
-		int width = size.x;
-		int height = size.y - PreferenceManager.getDefaultSharedPreferences(getApplicationContext()).getInt(HomeActivity.PREF_TITLEBAR_HEIGHT, HomeActivity.TITLEBAR_HEIGHT_VALUE);
+		int width;
+		int height;
+		if (Build.VERSION.SDK_INT >= 30) {
+			android.view.WindowMetrics metrics = getWindowManager().getCurrentWindowMetrics();
+			android.graphics.Insets insets = metrics.getWindowInsets()
+					.getInsetsIgnoringVisibility(android.view.WindowInsets.Type.systemBars());
+			width = metrics.getBounds().width() - insets.left - insets.right;
+			height = metrics.getBounds().height() - insets.top - insets.bottom;
+		} else {
+			Point size = new Point();
+			getWindowManager().getDefaultDisplay().getSize(size);
+			width = size.x;
+			height = size.y;
+		}
+		height = height - PreferenceManager.getDefaultSharedPreferences(getApplicationContext()).getInt(HomeActivity.PREF_TITLEBAR_HEIGHT, HomeActivity.TITLEBAR_HEIGHT_VALUE);
 	}
 
 	@Override
@@ -340,10 +357,17 @@ public class DrrFaceActivity extends AppCompatActivity implements OnPhotoEditorL
 
 	}
 
+
+	/////////////////////////////////////////////////
+	// OJW5014_20250901 - 삭제
+	/////////////////////////////////////////////////
+	/*
 	@Override
 	public void onRemoveViewListener(int numberOfAddedViews) {
 
 	}
+	*/
+	/////////////////////////////////////////////////
 
 	@Override
 	public void onRemoveViewListener(ViewType viewType, int numberOfAddedViews) {

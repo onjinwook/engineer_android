@@ -10,13 +10,13 @@ import android.os.Build;
 import android.os.Build.VERSION;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.support.v4.app.FragmentManager;
-import android.support.v4.app.FragmentPagerAdapter;
-import android.support.v4.view.ViewPager;
-import android.support.v4.view.ViewPager.OnPageChangeListener;
-import android.support.v7.app.ActionBar;
-import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.Toolbar;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentPagerAdapter;
+import androidx.viewpager.widget.ViewPager;
+import androidx.viewpager.widget.ViewPager.OnPageChangeListener;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import android.util.Log;
 import android.view.MenuItem;
 import android.view.WindowManager;
@@ -65,17 +65,12 @@ public class DeviceListActivity extends AppCompatActivity {
 		setSupportActionBar(toolbar);
 		toolbar.setOverflowIcon(getResources().getDrawable(R.drawable.ico_menu));
 
-		Log.i("ROBOTIS", "### isNavigationBar() : " + isNavigationBar());
-		if (isNavigationBar()) {
-			Resources resources = getApplicationContext().getResources();
-			int resourceId = resources.getIdentifier("navigation_bar_height", "dimen", "android");
-			if (resourceId > 0) {
-
-			}
-		} else {
+		// 네비게이션 바 유무에 관계없이 fitsSystemWindows로 처리
+		// (XML에서 fitsSystemWindows="true" 적용됨)
+		if (!isNavigationBar()) {
 			getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,
 					WindowManager.LayoutParams.FLAG_FULLSCREEN);
-			getWindow().clearFlags(WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN); // kigate fullscreen 에서 키보드가 표시될 때 화면 전체가 밀리는 것을 방지.
+			getWindow().clearFlags(WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN);
 		}
 
 		ActionBar actionBar = getSupportActionBar();
@@ -180,7 +175,7 @@ public class DeviceListActivity extends AppCompatActivity {
         }
 
         @Override
-        public android.support.v4.app.Fragment getItem(int position) {
+        public androidx.fragment.app.Fragment getItem(int position) {
 			switch(position) {
 			case 0:
 				return mFragmentDeviceList;
