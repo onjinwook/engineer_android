@@ -120,12 +120,9 @@ public class MainActivity extends AppCompatActivity {
                     checkSelfPermission(PERMISSION_ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED &&
                     checkSelfPermission(PERMISSION_READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED;
 
-            // Android 13 (API 33) 이상에서는 미디어 권한 확인
+            // Android 13 (API 33) 이상에서는 알림 권한만 확인 (미디어 권한은 정책 위반으로 제거)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 permissionCheckResult = permissionCheckResult &&
-                        checkSelfPermission(Manifest.permission.READ_MEDIA_IMAGES) == PackageManager.PERMISSION_GRANTED &&
-                        checkSelfPermission(Manifest.permission.READ_MEDIA_AUDIO) == PackageManager.PERMISSION_GRANTED &&
-                        checkSelfPermission(Manifest.permission.READ_MEDIA_VIDEO) == PackageManager.PERMISSION_GRANTED &&
                         checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
             } else {
                 // Android 13 미만에서는 기존 스토리지 권한 확인
@@ -214,11 +211,8 @@ public class MainActivity extends AppCompatActivity {
                 }
             };
 
-            // Android 13 (API 33) 이상에서는 새로운 미디어 권한과 알림 권한 사용
+            // Android 13 (API 33) 이상에서는 알림 권한만 요청 (미디어 권한은 정책 위반으로 제거)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                permissionList.add(Manifest.permission.READ_MEDIA_IMAGES);
-                permissionList.add(Manifest.permission.READ_MEDIA_AUDIO);
-                permissionList.add(Manifest.permission.READ_MEDIA_VIDEO);
                 permissionList.add(Manifest.permission.POST_NOTIFICATIONS);
             } else {
                 // Android 13 미만에서는 기존 스토리지 권한 사용

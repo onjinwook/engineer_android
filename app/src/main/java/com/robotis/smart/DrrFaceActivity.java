@@ -169,22 +169,19 @@ public class DrrFaceActivity extends AppCompatActivity implements OnPhotoEditorL
 				mPhotoEditor.brushEraser();
 				break;
 			case R.id.sticker:
-				Intent intent=new Intent(Intent.ACTION_PICK);
-
+				Intent intent;
+				if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+					intent = new Intent(android.provider.MediaStore.ACTION_PICK_IMAGES);
+					intent.setType("image/png");
+				} else {
+					intent = new Intent(Intent.ACTION_GET_CONTENT);
+					intent.setType("image/png");
+					intent.addCategory(Intent.CATEGORY_OPENABLE);
+				}
 				try {
-					intent.setType(android.provider.MediaStore.Images.Media.CONTENT_TYPE);
-					String[] mimeTypes = {"image/png"};
-					intent.putExtra(Intent.EXTRA_MIME_TYPES,mimeTypes);
 					startActivityForResult(intent, PICK_FROM_GALLERY);
-				} catch (Exception e) {
-					try {
-						intent.setType("images/*");
-						String[] mimeTypes = {"image/png"};
-						intent.putExtra(Intent.EXTRA_MIME_TYPES,mimeTypes);
-						startActivityForResult(intent, PICK_FROM_GALLERY);
-					} catch (Exception e1) {
-						Toast.makeText(getApplicationContext(), getString(R.string.activity_not_found), Toast.LENGTH_LONG).show();
-					}
+				} catch (Exception e1) {
+					Toast.makeText(getApplicationContext(), getString(R.string.activity_not_found), Toast.LENGTH_LONG).show();
 				}
 				break;
 			case R.id.undo:

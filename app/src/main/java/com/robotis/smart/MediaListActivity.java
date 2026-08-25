@@ -680,27 +680,20 @@ public class MediaListActivity extends AppCompatActivity implements
 	 * 占쌕뱄옙 占싱뱄옙占쏙옙 占쏙옙占쏙옙占쏙옙占쏙옙
 	 */
 	private void doTakeGalleryAction() {
-		// 占쌕뱄옙 호占쏙옙
-		Intent intent = new Intent(Intent.ACTION_PICK);
-
+		Intent intent;
+		String mimeType = mMediaType.equals(MEDIA_TYPE_VIDEO) ? "video/*" : "image/*";
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+			intent = new Intent(android.provider.MediaStore.ACTION_PICK_IMAGES);
+			intent.setType(mimeType);
+		} else {
+			intent = new Intent(Intent.ACTION_GET_CONTENT);
+			intent.setType(mimeType);
+			intent.addCategory(Intent.CATEGORY_OPENABLE);
+		}
 		try {
-			if (mMediaType.equals(MEDIA_TYPE_VIDEO)) {
-				intent.setType(android.provider.MediaStore.Video.Media.CONTENT_TYPE);
-			} else {
-				intent.setType(android.provider.MediaStore.Images.Media.CONTENT_TYPE);
-			}
 			startActivityForResult(intent, PICK_FROM_GALLERY);
-		} catch (Exception e) {
-			try {
-				if (mMediaType.equals(MEDIA_TYPE_VIDEO)) {
-					intent.setType("video/*");
-				} else {
-					intent.setType("images/*");
-				}
-				startActivityForResult(intent, PICK_FROM_GALLERY);
-			} catch (Exception e1) {
-				Toast.makeText(getApplicationContext(), getString(R.string.activity_not_found), Toast.LENGTH_LONG).show();
-			}
+		} catch (Exception e1) {
+			Toast.makeText(getApplicationContext(), getString(R.string.activity_not_found), Toast.LENGTH_LONG).show();
 		}
 	}
 
@@ -730,6 +723,19 @@ public class MediaListActivity extends AppCompatActivity implements
 	}
 
 	private void doTakeAudioAction(Uri uri) {
+		// 외부 오디오는 권한 없이 시스템 파일 선택기 사용 (READ_MEDIA_AUDIO 정책 회피)
+		if (uri == MediaStore.Audio.Media.EXTERNAL_CONTENT_URI) {
+			Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+			intent.setType("audio/*");
+			intent.addCategory(Intent.CATEGORY_OPENABLE);
+			try {
+				startActivityForResult(intent, PICK_FROM_FILE);
+			} catch (Exception e) {
+				Toast.makeText(getApplicationContext(), getString(R.string.activity_not_found), Toast.LENGTH_LONG).show();
+			}
+			return;
+		}
+		// 내부 시스템 사운드(벨소리/알람)는 권한 불필요 → 기존 커스텀 피커 유지
 		Intent intent = new Intent(getApplicationContext(), ActionPickAudioActivity.class);
 		intent.putExtra("uri", uri.toString());
 		startActivityForResult(intent, PICK_FROM_AUDIO);
@@ -1272,23 +1278,72 @@ public class MediaListActivity extends AppCompatActivity implements
 	}
 	
 	private File copyAudioFile(Intent data) {
-		String srcPath = data.getStringExtra(MediaStore.Audio.Media.DATA);
-		String fileName = data.getStringExtra(MediaStore.Audio.Media.DISPLAY_NAME);
-		
 		String hiddenTag = "";
 		if (mPref.getBoolean(getString(R.string.setting_image_display_in_gallery), false)) {
 		} else {
 			hiddenTag = ApplicationROBOTIS.HIDDEN_TAG;
 		}
-		
+
+		// ACTION_GET_CONTENT 결과 (content URI) 처리
+		Uri contentUri = data.getData();
+		if (contentUri != null && "content".equals(contentUri.getScheme())) {
+			String fileName = queryDisplayName(contentUri);
+			if (fileName == null) fileName = "audio_" + System.currentTimeMillis();
+			File destFile = new File(((ApplicationROBOTIS) getApplicationContext()).AUDIO_DIR + "/" + fileName + hiddenTag);
+			destFile = copy(fileName, new File(fileName), destFile, ((ApplicationROBOTIS) getApplicationContext()).AUDIO_DIR);
+			copyFromUri(contentUri, destFile);
+			return destFile;
+		}
+
+		// 레거시: ActionPickAudioActivity 결과 (파일 경로)
+		String srcPath = data.getStringExtra(MediaStore.Audio.Media.DATA);
+		String fileName = data.getStringExtra(MediaStore.Audio.Media.DISPLAY_NAME);
 		File srcFile = new File(srcPath);
 		File destFile = new File(((ApplicationROBOTIS) getApplicationContext()).AUDIO_DIR + "/" + fileName + hiddenTag);
-		
+
         if(Build.VERSION.SDK_INT>=Build.VERSION_CODES.HONEYCOMB)
             new CopyTask().executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, srcFile.getName(), srcFile.getAbsolutePath(), destFile.getAbsolutePath(), ((ApplicationROBOTIS) getApplicationContext()).AUDIO_DIR);
         else
             new CopyTask().execute(srcFile.getName(), srcFile.getAbsolutePath(), destFile.getAbsolutePath(), ((ApplicationROBOTIS) getApplicationContext()).AUDIO_DIR);
 		return copy(fileName, srcFile, destFile, ((ApplicationROBOTIS) getApplicationContext()).AUDIO_DIR);
+	}
+
+	private String queryDisplayName(Uri uri) {
+		String name = null;
+		android.database.Cursor cursor = null;
+		try {
+			cursor = getContentResolver().query(uri, new String[]{MediaStore.MediaColumns.DISPLAY_NAME}, null, null, null);
+			if (cursor != null && cursor.moveToFirst()) {
+				name = cursor.getString(0);
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			if (cursor != null) cursor.close();
+		}
+		return name;
+	}
+
+	private void copyFromUri(Uri srcUri, File destFile) {
+		java.io.InputStream in = null;
+		java.io.FileOutputStream out = null;
+		try {
+			in = getContentResolver().openInputStream(srcUri);
+			out = new java.io.FileOutputStream(destFile);
+			byte[] buf = new byte[8192];
+			int len;
+			while ((len = in.read(buf)) > 0) {
+				out.write(buf, 0, len);
+			}
+			out.flush();
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			try { if (in != null) in.close(); } catch (Exception ignore) {}
+			try { if (out != null) out.close(); } catch (Exception ignore) {}
+		}
+		((MediaViewAdapter) mListView.getAdapter()).notifyDataSetChanged();
+		showEmptyView();
 	}
 
 	public File copy(String fileName, File srcFile, File destFile, String dir) {

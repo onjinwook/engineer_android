@@ -71,7 +71,7 @@ public class CameraDataView extends View {
 	private static final float TF_OC_IMAGE_STD = 128;
 	private static final String TF_OC_INPUT_NAME = "input";
 	private static final String TF_OC_OUTPUT_NAME = "final_result";
-	public static final String TF_OC_MODEL_FILE = "file:///android_asset/tf_oc_system.pb";
+	public static final String TF_OC_MODEL_FILE = "file:///android_asset/tf_oc_system.tflite";
 	public static final String TF_OC_LABEL_FILE = "file:///android_asset/tf_oc_system.txt";
 
 	// inception v3
@@ -100,7 +100,7 @@ public class CameraDataView extends View {
 	private static final String TF_OC_OUTPUT_NAME_CUSTOM = "final_result";
 //	private static final String MODEL_FILE = "file:///android_asset/flowers_graph.pb";
 //	private static final String LABEL_FILE = "file:///android_asset/flowers_labels.txt";
-	public static String TF_OC_MODEL_FILE_CUSTOM = "file:///android_asset/tf_oc_custom.pb";
+	public static String TF_OC_MODEL_FILE_CUSTOM = "file:///android_asset/tf_oc_custom.tflite";
 	public static String TF_OC_LABEL_FILE_CUSTOM = "file:///android_asset/tf_oc_custom.txt";
 
 	private static Classifier mObjectClassifier;
@@ -120,6 +120,7 @@ public class CameraDataView extends View {
 	public static float mFaceHeight;
 
 	private static com.google.mlkit.vision.face.FaceDetector mFaceDetectorNew;
+	private static volatile boolean mFaceDetectInProgress = false;
 	public static int mFaceDirection = 0;
 	public static int mFaceLeftEyeOpen = 0;
 	public static int mFaceRightEyeOpen = 0;
@@ -349,7 +350,7 @@ public class CameraDataView extends View {
 									true);
 					Log.i("ROBOTIS", "################# 02 : " + mObjectClassifier);
 				} else {
-					TF_OC_MODEL_FILE_CUSTOM = tfModelPath + ".pb";
+					TF_OC_MODEL_FILE_CUSTOM = tfModelPath + ".tflite";
 					TF_OC_LABEL_FILE_CUSTOM = tfModelPath + ".txt";
 
 					mObjectClassifier =
@@ -938,50 +939,69 @@ public class CameraDataView extends View {
 			mFaceDetectorNew = FaceDetection.getClient(options);
 		}
 
-		// ML Kit face detection
-		InputImage image = InputImage.fromBitmap(bitmap, 0);
-		try {
-			java.util.List<com.google.mlkit.vision.face.Face> faces = Tasks.await(mFaceDetectorNew.process(image));
-			if (faces.size() > 0) {
-				mNumberOfObj = 1;
-
-				com.google.mlkit.vision.face.Face face = faces.get(0);
-				android.graphics.Rect bounds = face.getBoundingBox();
-				mObjMidPoint.x = bounds.centerX() * ((float) mWidth / bitmap.getWidth());
-				mObjMidPoint.y = (bounds.centerY() - bounds.height() * 0.1f) * ((float) mHeight / bitmap.getHeight());
-				mFaceWidth = bounds.width() * ((float) mWidth / bitmap.getWidth());
-				mFaceHeight = bounds.height() * ((float) mHeight / bitmap.getHeight());
-				mEyesDistance = bounds.width() * ((float) mWidth / bitmap.getWidth()) / 2;
-				mDetectedArea = getAreaFromPoint(mObjMidPoint, mWidth, mHeight);
-
-				mFaceDirection = (int) face.getHeadEulerAngleY() * 2 / 10 + 10;
-				if (mFaceDirection < 1) {
-					mFaceDirection = 1;
-				} else if (mFaceDirection > 19) {
-					mFaceDirection = 19;
-				}
-
-				Float leftEyeProb = face.getLeftEyeOpenProbability();
-				Float rightEyeProb = face.getRightEyeOpenProbability();
-				Float smileProb = face.getSmilingProbability();
-				mFaceLeftEyeOpen = (leftEyeProb != null) ? (int) (leftEyeProb * 10) : 0;
-				mFaceRightEyeOpen = (rightEyeProb != null) ? (int) (rightEyeProb * 10) : 0;
-				mFaceSmile = (smileProb != null) ? (int) (smileProb * 10) : 0;
-			} else {
-				mNumberOfObj = 0;
-
-				mObjMidPoint.set(-1, -1);
-				mDetectedArea = 0;
-				mEyesDistance = 0;
-
-				mFaceDirection = 0;
-				mFaceLeftEyeOpen = 0;
-				mFaceRightEyeOpen = 0;
-				mFaceSmile = 0;
-			}
-		} catch (Exception e) {
-			Log.e("ROBOTIS", "Face detection failed", e);
+		// ML Kit face detection (비동기 - UI 스레드 차단 방지)
+		if (mFaceDetectInProgress) {
+			return;
 		}
+		mFaceDetectInProgress = true;
+
+		final int bmpWidth = bitmap.getWidth();
+		final int bmpHeight = bitmap.getHeight();
+		final int viewWidth = mWidth;
+		final int viewHeight = mHeight;
+
+		InputImage image = InputImage.fromBitmap(bitmap, 0);
+		mFaceDetectorNew.process(image)
+				.addOnSuccessListener(new com.google.android.gms.tasks.OnSuccessListener<java.util.List<com.google.mlkit.vision.face.Face>>() {
+					@Override
+					public void onSuccess(java.util.List<com.google.mlkit.vision.face.Face> faces) {
+						if (faces.size() > 0) {
+							mNumberOfObj = 1;
+
+							com.google.mlkit.vision.face.Face face = faces.get(0);
+							android.graphics.Rect bounds = face.getBoundingBox();
+							mObjMidPoint.x = bounds.centerX() * ((float) viewWidth / bmpWidth);
+							mObjMidPoint.y = (bounds.centerY() - bounds.height() * 0.1f) * ((float) viewHeight / bmpHeight);
+							mFaceWidth = bounds.width() * ((float) viewWidth / bmpWidth);
+							mFaceHeight = bounds.height() * ((float) viewHeight / bmpHeight);
+							mEyesDistance = bounds.width() * ((float) viewWidth / bmpWidth) / 2;
+							mDetectedArea = getAreaFromPoint(mObjMidPoint, viewWidth, viewHeight);
+
+							mFaceDirection = (int) face.getHeadEulerAngleY() * 2 / 10 + 10;
+							if (mFaceDirection < 1) {
+								mFaceDirection = 1;
+							} else if (mFaceDirection > 19) {
+								mFaceDirection = 19;
+							}
+
+							Float leftEyeProb = face.getLeftEyeOpenProbability();
+							Float rightEyeProb = face.getRightEyeOpenProbability();
+							Float smileProb = face.getSmilingProbability();
+							mFaceLeftEyeOpen = (leftEyeProb != null) ? (int) (leftEyeProb * 10) : 0;
+							mFaceRightEyeOpen = (rightEyeProb != null) ? (int) (rightEyeProb * 10) : 0;
+							mFaceSmile = (smileProb != null) ? (int) (smileProb * 10) : 0;
+						} else {
+							mNumberOfObj = 0;
+
+							mObjMidPoint.set(-1, -1);
+							mDetectedArea = 0;
+							mEyesDistance = 0;
+
+							mFaceDirection = 0;
+							mFaceLeftEyeOpen = 0;
+							mFaceRightEyeOpen = 0;
+							mFaceSmile = 0;
+						}
+						mFaceDetectInProgress = false;
+					}
+				})
+				.addOnFailureListener(new com.google.android.gms.tasks.OnFailureListener() {
+					@Override
+					public void onFailure(Exception e) {
+						Log.e("ROBOTIS", "Face detection failed", e);
+						mFaceDetectInProgress = false;
+					}
+				});
 	}
 
 	private void runFunctionFaceDetectDebugView(Canvas canvas)
