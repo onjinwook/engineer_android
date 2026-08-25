@@ -1,15 +1,19 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 35
+    compileSdkVersion 36
 
     defaultConfig {
         applicationId "com.robotis.robotisEngineer"
         minSdkVersion 21
-        targetSdkVersion 35
-        versionCode 110
-        versionName "1.1.0"
+        targetSdkVersion 36
+        versionCode 118
+        versionName "1.1.8"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        // 16KB 페이지 크기 호환을 위해 x86 계열 제외 (실제 모바일 디바이스는 ARM)
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a'
+        }
     }
     buildTypes {
         release {
@@ -22,6 +26,15 @@ android {
     }
     buildFeatures {
         aidl true
+        buildConfig true
+    }
+    androidResources {
+        noCompress 'tflite'
+    }
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
     }
     namespace 'com.robotis.smart'
 }
@@ -29,6 +42,8 @@ android {
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test:runner:1.5.2'
 
     implementation files('libs/ftp4j-1.7.2.jar')
     implementation files('libs/mail.jar')
@@ -57,8 +72,8 @@ dependencies {
     // Google ML Kit Face Detection (play-services-vision 대체)
     implementation 'com.google.mlkit:face-detection:16.1.6'
 
-    // TensorFlow Android
-    implementation 'org.tensorflow:tensorflow-android:1.12.0'
+    // TensorFlow Lite (16KB 페이지 크기 호환 - 2.17.0+ 필요)
+    implementation 'org.tensorflow:tensorflow-lite:2.17.0'
 
     implementation 'junit:junit:4.13.2'
 }

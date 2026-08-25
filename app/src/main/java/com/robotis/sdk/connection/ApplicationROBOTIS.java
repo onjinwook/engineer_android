@@ -1,13 +1,18 @@
 package com.robotis.sdk.connection;
 
+import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
 import android.content.Intent;
 import android.content.ServiceConnection;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.Environment;
 import android.preference.PreferenceManager;
 import android.util.Log;
+import android.util.TypedValue;
+import android.view.View;
+import android.view.WindowInsets;
 
 import com.robotis.smart.HomeActivity;
 import com.robotis.smart.R;
@@ -114,6 +119,49 @@ Log.d("ROBOTIS", "1번이다.");
 		CUSTOM_DIR = SMART_DIR + "/Custom";
 		SYSTEM_DIR = SMART_DIR + "/System";
 		super.onCreate();
+
+		setupEdgeToEdgeCompat();
+	}
+
+	// Android 15(API 35)+ 에서는 엣지 투 엣지가 강제되어 컨텐츠가 시스템 바 뒤까지 그려진다.
+	// 액티비티가 40개 이상이라 개별 수정 대신 여기서 일괄로 기존 레이아웃(시스템 바 안쪽 배치)을 유지한다.
+	private void setupEdgeToEdgeCompat() {
+		if (Build.VERSION.SDK_INT < 35) {
+			return;
+		}
+		registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
+			@Override
+			public void onActivityPostCreated(Activity activity, Bundle savedInstanceState) {
+				TypedValue floating = new TypedValue();
+				if (activity.getTheme().resolveAttribute(android.R.attr.windowIsFloating, floating, true)
+						&& floating.data != 0) {
+					return; // 다이얼로그형 액티비티(ExplorerActivity 등)는 시스템 바 인셋 대상이 아님
+				}
+				View content = activity.findViewById(android.R.id.content);
+				if (content == null) {
+					return;
+				}
+				// 패딩으로 비워지는 시스템 바 뒤 영역을 기존 상태바 색(colorPrimaryDark)으로 채운다.
+				TypedValue statusBarBg = new TypedValue();
+				if (activity.getTheme().resolveAttribute(android.R.attr.colorPrimaryDark, statusBarBg, true)) {
+					content.setBackgroundColor(statusBarBg.data);
+				}
+				content.setOnApplyWindowInsetsListener((v, insets) -> {
+					android.graphics.Insets bars = insets.getInsets(
+							WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+					v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+					return WindowInsets.CONSUMED;
+				});
+			}
+
+			@Override public void onActivityCreated(Activity activity, Bundle savedInstanceState) {}
+			@Override public void onActivityStarted(Activity activity) {}
+			@Override public void onActivityResumed(Activity activity) {}
+			@Override public void onActivityPaused(Activity activity) {}
+			@Override public void onActivityStopped(Activity activity) {}
+			@Override public void onActivitySaveInstanceState(Activity activity, Bundle outState) {}
+			@Override public void onActivityDestroyed(Activity activity) {}
+		});
 	}
 	
 	public void initService() {
